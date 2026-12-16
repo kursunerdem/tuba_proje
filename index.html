@@ -677,4 +677,341 @@
     const map = L.map('map', { zoomControl: false, tap: false }).setView([39.9, 32.8], 6);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-    const baseTiles = L.tileLayer('
+    const baseTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+      maxZoom: 16
+    }).addTo(map);
+
+    const referenceTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16
+    }).addTo(map);
+
+    let fallbackActivated = false;
+    baseTiles.on('tileerror', () => {
+      if (!fallbackActivated) {
+        fallbackActivated = true;
+        map.removeLayer(baseTiles);
+        map.removeLayer(referenceTiles);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+      }
+    });
+
+    let allLocations = [];
+    let quizMap = {};
+    let markersLayer = L.layerGroup().addTo(map);
+    let markerInstances = {};
+
+    function isMobileView() {
+      return window.innerWidth <= 640;
+    }
+
+    function createCustomIcon(isEarned) {
+      return L.divIcon({
+        className: 'custom-pin-wrapper',
+        html: `<div class="custom-pin ${isEarned ? 'earned' : ''}"></div>`,
+        iconSize: [40, 40],
+        iconAnchor: [20, 40],
+        popupAnchor: [0, -40]
+      });
+    }
+
+    Promise.all([
+      fetch('locations.json').then(r => r.json()),
+      fetch('quizzes.json').then(r => r.json())
+    ]).then(([locations, quizzes]) => {
+      allLocations = locations;
+      quizzes.forEach(q => { quizMap[q.locationId] = q; });
+
+      populateDistrictSelects(locations);
+      syncDependentFilters('initial');
+    }).catch(err => {
+      console.error('Veri yükleme hatası:', err);
+    });
+
+    function populateDistrictSelects(locations) {
+      const districtMap = new Map();
+      locations.forEach(loc => {
+        if (!districtMap.has(loc.district)) {
+          districtMap.set(loc.district, loc.city);
+        }
+      });
+
+      const initialSelect = document.getElementById('initial-district-select');
+      const floatingSelect = document.getElementById('floating-district-select');
+
+      initialSelect.innerHTML = '';
+      floatingSelect.innerHTML = '';
+
+      districtMap.forEach((city, district) => {
+        const optionText = `${district} (${city})`;
+        initialSelect.add(new Option(optionText, district));
+        floatingSelect.add(new Option(optionText, district));
+      });
+
+      initialSelect.add(new Option('Tüm İlçeler', 'ALL'));
+      floatingSelect.add(new Option('Tüm İlçeler', 'ALL'));
+    }
+
+    function syncDependentFilters(prefix, changedField = 'district') {
+      const districtEl = document.getElementById(`${prefix}-district-select`);
+      const gradeEl = document.getElementById(`${prefix}-grade-select`);
+      const lessonEl = document.getElementById(`${prefix}-lesson-select`);
+
+      const selectedDistrict = districtEl.value;
+      const prevGrade = gradeEl.value || 'ALL';
+      const prevLesson = lessonEl.value || 'ALL';
+
+      const byDistrict = selectedDistrict === 'ALL'
+        ? allLocations
+        : allLocations.filter(loc => loc.district === selectedDistrict);
+
+      if (changedField === 'district') {
+        const gradeSet = new Set(byDistrict.map(loc => String(loc.grade)));
+        gradeEl.innerHTML = '';
+        gradeEl.add(new Option('Tüm Sınıflar', 'ALL'));
+
+        Array.from(gradeSet).sort((a, b) => Number(a) - Number(b)).forEach(g => {
+          gradeEl.add(new Option(`${g}. Sınıf`, g));
+        });
+
+        gradeEl.value = gradeSet.has(prevGrade) ? prevGrade : 'ALL';
+      }
+
+      const currentGrade = gradeEl.value;
+      const byDistrictAndGrade = currentGrade === 'ALL'
+        ? byDistrict
+        : byDistrict.filter(loc => String(loc.grade) === currentGrade);
+
+      const lessonSet = new Set();
+      byDistrictAndGrade.forEach(loc => {
+        loc.lesson.split('/').forEach(part => {
+          const trimmed = part.trim();
+          if (trimmed) lessonSet.add(trimmed);
+        });
+      });
+
+      lessonEl.innerHTML = '';
+      lessonEl.add(new Option('Tüm Dersler', 'ALL'));
+
+      Array.from(lessonSet).sort((a, b) => a.localeCompare(b, 'tr')).forEach(lesson => {
+        lessonEl.add(new Option(lesson, lesson));
+      });
+
+      lessonEl.value = lessonSet.has(prevLesson) ? prevLesson : 'ALL';
+    }
+
+    document.getElementById('initial-district-select').addEventListener('change', () => {
+      syncDependentFilters('initial', 'district');
+    });
+    document.getElementById('initial-grade-select').addEventListener('change', () => {
+      syncDependentFilters('initial', 'grade');
+    });
+
+    function buildQuizHtml(locId, autoOpen = false) {
+      const quiz = quizMap[locId];
+      if (!quiz) return '';
+
+      const isEarned = localStorage.getItem('badge_' + locId) === 'earned';
+
+      if (isEarned) {
+        return `
+          <div class="badge-earned-box">
+            <div class="badge-earned-title"><span>🏆</span> Rozet Kazanıldı: ${quiz.badgeName}</div>
+            <button class="retry-btn" onclick="resetQuiz(event, '${locId}')">↻ Değerlendirmeyi Tekrar Çöz</button>
+          </div>
+        `;
+      }
+
+      const safeBadgeName = quiz.badgeName.replace(/'/g, "\\'");
+      const optionsHtml = quiz.options.map((opt, idx) =>
+        `<button class="opt-btn" onclick="checkAnswer(event, this, '${locId}', ${idx}, ${quiz.correctIndex}, '${safeBadgeName}')">${opt}</button>`
+      ).join('');
+
+      return `
+        <button class="quiz-btn" id="btn-${locId}" style="display:${autoOpen ? 'none' : 'flex'};" onclick="startQuiz(event, '${locId}')">Değerlendirmeyi Başlat</button>
+        <div class="quiz-box" id="quiz-${locId}" style="display:${autoOpen ? 'block' : 'none'};">
+          <p class="quiz-question">${quiz.question}</p>
+          ${optionsHtml}
+          <div class="feedback-msg" id="feedback-${locId}">Yanlış cevap, tekrar deneyiniz.</div>
+        </div>
+      `;
+    }
+
+    function buildPopupContent(loc, autoOpenQuiz = false) {
+      const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${loc.latitude},${loc.longitude}`;
+
+      return `
+        <div class="popup-card">
+          <div class="popup-meta">
+            <span class="tag tag-lesson">${loc.lesson}</span>
+            <span class="tag tag-grade">${loc.grade}. Sınıf</span>
+          </div>
+          <h3 class="popup-title">${loc.name}</h3>
+          <p class="popup-location">📍 ${loc.district} / ${loc.city}</p>
+          <p class="popup-desc">${loc.description}</p>
+          <div id="quiz-container-${loc.id}">
+            ${buildQuizHtml(loc.id, autoOpenQuiz)}
+          </div>
+          <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="directions-btn">
+            🧭 Yol Tarifi Al (Google Haritalar)
+          </a>
+        </div>
+      `;
+    }
+
+    function openMobileSheet(loc) {
+      map.closePopup();
+      document.getElementById('mobile-sheet-body').innerHTML = buildPopupContent(loc, false);
+      document.getElementById('mobile-sheet-backdrop').classList.add('active');
+      document.getElementById('mobile-bottom-sheet').classList.add('active');
+
+      // Pin'i ekranın üst kısmında görünür tutmak için haritayı hafif kaydır
+      const targetPoint = map.project([loc.latitude, loc.longitude], map.getZoom());
+      targetPoint.y += window.innerHeight * 0.22;
+      map.panTo(map.unproject(targetPoint, map.getZoom()), { animate: true });
+    }
+
+    function closeMobileSheet() {
+      document.getElementById('mobile-sheet-backdrop').classList.remove('active');
+      document.getElementById('mobile-bottom-sheet').classList.remove('active');
+    }
+
+    function renderMap(selectedDistrict, selectedGrade, selectedLesson) {
+      closeMobileSheet();
+      markersLayer.clearLayers();
+      markerInstances = {};
+
+      const filtered = allLocations.filter(loc => {
+        const districtMatch = selectedDistrict === 'ALL' || loc.district === selectedDistrict;
+        const gradeMatch = selectedGrade === 'ALL' || String(loc.grade) === selectedGrade;
+        const lessonMatch = selectedLesson === 'ALL' ||
+          loc.lesson.split('/').map(s => s.trim()).includes(selectedLesson);
+        return districtMatch && gradeMatch && lessonMatch;
+      });
+
+      const emptyToast = document.getElementById('empty-toast');
+      if (filtered.length === 0) {
+        emptyToast.style.display = 'block';
+        return;
+      } else {
+        emptyToast.style.display = 'none';
+      }
+
+      const bounds = [];
+
+      filtered.forEach(loc => {
+        const isEarned = localStorage.getItem('badge_' + loc.id) === 'earned';
+
+        const marker = L.marker([loc.latitude, loc.longitude], {
+          icon: createCustomIcon(isEarned)
+        });
+
+        marker.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          if (isMobileView()) {
+            openMobileSheet(loc);
+          } else {
+            marker.unbindPopup();
+            marker.bindPopup(buildPopupContent(loc, false), { maxWidth: 340 }).openPopup();
+          }
+        });
+
+        marker.addTo(markersLayer);
+        markerInstances[loc.id] = marker;
+        bounds.push([loc.latitude, loc.longitude]);
+      });
+
+      if (bounds.length > 0) {
+        map.fitBounds(bounds, {
+          padding: [95, 70],
+          maxZoom: 14,
+          animate: true,
+          duration: 1.0
+        });
+      }
+    }
+
+    document.getElementById('explore-btn').addEventListener('click', () => {
+      const district = document.getElementById('initial-district-select').value;
+      const grade = document.getElementById('initial-grade-select').value;
+      const lesson = document.getElementById('initial-lesson-select').value;
+
+      if (!district) return;
+
+      document.getElementById('floating-district-select').value = district;
+      syncDependentFilters('floating', 'district');
+      document.getElementById('floating-grade-select').value = grade;
+      syncDependentFilters('floating', 'grade');
+      document.getElementById('floating-lesson-select').value = lesson;
+
+      document.getElementById('welcome-overlay').classList.add('hidden');
+      document.getElementById('top-control').style.removeProperty('display');
+      document.getElementById('map-legend').style.display = 'flex';
+
+      renderMap(district, grade, lesson);
+    });
+
+    document.getElementById('floating-district-select').addEventListener('change', () => {
+      syncDependentFilters('floating', 'district');
+      renderMap(
+        document.getElementById('floating-district-select').value,
+        document.getElementById('floating-grade-select').value,
+        document.getElementById('floating-lesson-select').value
+      );
+    });
+
+    document.getElementById('floating-grade-select').addEventListener('change', () => {
+      syncDependentFilters('floating', 'grade');
+      renderMap(
+        document.getElementById('floating-district-select').value,
+        document.getElementById('floating-grade-select').value,
+        document.getElementById('floating-lesson-select').value
+      );
+    });
+
+    document.getElementById('floating-lesson-select').addEventListener('change', () => {
+      renderMap(
+        document.getElementById('floating-district-select').value,
+        document.getElementById('floating-grade-select').value,
+        document.getElementById('floating-lesson-select').value
+      );
+    });
+
+    function startQuiz(e, id) {
+      e.stopPropagation();
+      document.getElementById('btn-' + id).style.display = 'none';
+      document.getElementById('quiz-' + id).style.display = 'block';
+    }
+
+    function checkAnswer(e, btnElement, id, selectedIdx, correctIdx, badgeName) {
+      e.stopPropagation();
+      const feedbackEl = document.getElementById('feedback-' + id);
+
+      if (selectedIdx === correctIdx) {
+        localStorage.setItem('badge_' + id, 'earned');
+        document.getElementById('quiz-container-' + id).innerHTML = buildQuizHtml(id, false);
+
+        if (markerInstances[id]) {
+          markerInstances[id].setIcon(createCustomIcon(true));
+        }
+      } else {
+        btnElement.classList.add('wrong');
+        feedbackEl.style.display = 'block';
+      }
+    }
+
+    function resetQuiz(e, id) {
+      e.stopPropagation();
+      localStorage.removeItem('badge_' + id);
+      document.getElementById('quiz-container-' + id).innerHTML = buildQuizHtml(id, true);
+
+      if (markerInstances[id]) {
+        markerInstances[id].setIcon(createCustomIcon(false));
+      }
+    }
+  </script>
+</body>
+</html>
