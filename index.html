@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Türkiye Yüzyılı Maarif Modeli - Etkileşimli Öğrenme Haritası</title>
+  <title>Türkiye Yüzyılı Maarif Modeli - Tekirdağ 6. Sınıf Öğrenme Haritası</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,6 +14,8 @@
       --primary-dark: #1d4ed8;
       --success: #059669;
       --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --text-main: #0f172a;
@@ -115,7 +117,7 @@
 
     .select-row {
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
+      grid-template-columns: 1fr 1.45fr;
       gap: 10px;
       margin-bottom: 18px;
       text-align: left;
@@ -225,7 +227,7 @@
       border: 1px solid var(--border-color);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-main);
@@ -247,6 +249,7 @@
     }
 
     .legend-dot.blue { background: var(--primary); }
+    .legend-dot.partial { background: var(--warning); }
     .legend-dot.green { background: var(--success); }
 
     .legend-divider {
@@ -285,7 +288,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .custom-pin.partial {
+      background: var(--warning);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.45);
     }
 
     .custom-pin.earned {
@@ -297,7 +305,6 @@
       border: 2.5px solid #fde047;
     }
 
-    /* İçteki ikonu düzeltmek için ters döndürme */
     .pin-icon-inner {
       transform: rotate(45deg);
       display: flex;
@@ -349,7 +356,9 @@
 
     .leaflet-popup-content {
       margin: 0 !important;
-      width: 315px !important;
+      width: 345px !important;
+      max-height: 72vh;
+      overflow-y: auto;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
@@ -360,6 +369,7 @@
       font-size: 22px !important;
       width: 28px !important;
       height: 28px !important;
+      z-index: 20;
     }
 
     /* MOBİL ÖZEL BOTTOM SHEET (ALT ÇEKMECE) */
@@ -387,7 +397,7 @@
       background: #ffffff;
       border-radius: 24px 24px 0 0;
       box-shadow: 0 -12px 35px rgba(15, 23, 42, 0.25);
-      max-height: 82dvh;
+      max-height: 85dvh;
       overflow-y: auto;
       transform: translateY(105%);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -434,7 +444,7 @@
       cursor: pointer;
     }
 
-    /* Ortak Kart İçeriği Stilleri */
+    /* Kart İçeriği */
     .popup-card {
       padding: 18px;
     }
@@ -446,15 +456,15 @@
     .popup-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 10px;
       padding-right: 32px;
     }
 
     .tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 6px;
     }
 
@@ -483,15 +493,74 @@
     .popup-location {
       font-size: 12.5px;
       color: var(--text-muted);
-      margin: 0 0 12px 0;
+      margin: 0 0 6px 0;
       font-weight: 500;
     }
 
+    .popup-hours {
+      font-size: 11.5px;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin: 0 0 12px 0;
+      line-height: 1.4;
+    }
+
     .popup-desc {
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.55;
       color: #334155;
       margin: 0 0 14px 0;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin: 0 0 8px 0;
+    }
+
+    /* Çoklu Ders Rozet Görevleri */
+    .subject-task-card {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .subject-task-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .subject-name-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #eff6ff;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .outcome-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .subject-relation-text {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.45;
+      margin: 0 0 10px 0;
     }
 
     .quiz-btn {
@@ -500,13 +569,13 @@
       justify-content: center;
       gap: 6px;
       width: 100%;
-      padding: 12px 14px;
+      padding: 10px 12px;
       background: var(--primary);
       color: #ffffff;
       border: none;
-      border-radius: 11px;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -527,35 +596,35 @@
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .quiz-box {
       background: #f8fafc;
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 10px;
+      padding: 11px;
       margin-top: 6px;
     }
 
     .quiz-question {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-main);
-      margin: 0 0 10px 0;
+      margin: 0 0 9px 0;
       line-height: 1.4;
     }
 
     .opt-btn {
       display: block;
       width: 100%;
-      margin-top: 7px;
-      padding: 11px 12px;
+      margin-top: 6px;
+      padding: 10px 11px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 9px;
+      border-radius: 8px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-main);
       cursor: pointer;
       text-align: left;
@@ -571,9 +640,8 @@
     .badge-earned-box {
       background-color: var(--success-bg);
       border: 1px solid #a7f3d0;
-      padding: 11px 12px;
-      border-radius: 11px;
-      margin-top: 4px;
+      padding: 10px 11px;
+      border-radius: 10px;
     }
 
     .badge-earned-title {
@@ -581,30 +649,30 @@
       align-items: center;
       gap: 6px;
       color: var(--success);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .retry-btn {
       display: inline-block;
       width: 100%;
-      padding: 8px 10px;
-      font-size: 12.5px;
+      padding: 7px 10px;
+      font-size: 12px;
       font-weight: 600;
       font-family: inherit;
       color: var(--success);
       background: #ffffff;
       border: 1px solid #6ee7b7;
-      border-radius: 8px;
+      border-radius: 7px;
       cursor: pointer;
     }
 
     .feedback-msg {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--danger);
       font-weight: 600;
-      margin-top: 8px;
+      margin-top: 7px;
       display: none;
     }
 
@@ -617,7 +685,7 @@
 
       .floating-control {
         display: grid !important;
-        grid-template-columns: 1fr 1.4fr;
+        grid-template-columns: 1fr 1.45fr;
         gap: 8px;
         left: 10px;
         right: 10px;
@@ -651,14 +719,12 @@
   <div id="welcome-overlay">
     <div class="welcome-card">
       <div class="welcome-badge">Türkiye Yüzyılı Maarif Modeli</div>
-      <h1>Etkileşimli Öğrenme Haritası</h1>
-      <p>Keşfe başlamak için ilçe, sınıf ve ders tercihlerinizi belirleyiniz.</p>
+      <h1>Tekirdağ Etkileşimli Öğrenme Haritası</h1>
+      <p>Saha gözlem noktalarını ve rozet görevlerini keşfetmek için ilçe, sınıf ve ders seçiniz.</p>
       
       <div class="select-group">
         <label for="initial-district-select">İlçe Seçimi</label>
-        <select id="initial-district-select" class="custom-select">
-          <option value="" disabled selected>Yükleniyor...</option>
-        </select>
+        <select id="initial-district-select" class="custom-select"></select>
       </div>
 
       <div class="select-row">
@@ -695,7 +761,8 @@
   <!-- Renk ve İkon Durum Göstergesi -->
   <div class="map-legend" id="map-legend" style="display: none;">
     <div class="legend-item"><span class="legend-dot blue"></span> Keşfedilmeyi Bekliyor</div>
-    <div class="legend-item"><span class="legend-dot green"></span> Rozet Kazanıldı</div>
+    <div class="legend-item"><span class="legend-dot partial"></span> Kısmen Çözüldü</div>
+    <div class="legend-item"><span class="legend-dot green"></span> Tüm Rozetler Kazanıldı</div>
     <div class="legend-divider"></div>
     <div class="legend-item">
       <span class="legend-icon-badge">
@@ -703,7 +770,7 @@
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
         </svg>
       </span>
-      Disiplinler Arası (Çoklu)
+      Çoklu Ders Noktası
     </div>
   </div>
 
@@ -723,581 +790,1835 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const FALLBACK_LOCATIONS = [
-      {
-        "id": "asyaport",
-        "city": "Tekirdağ",
-        "district": "Süleymanpaşa",
-        "name": "Asyaport Limanı",
-        "latitude": 40.9036,
-        "longitude": 27.4564,
-        "grade": 6,
-        "lesson": "Sosyal Bilgiler / Fen Bilimleri",
-        "description": "Türkiye'nin en büyük transit konteyner limanlarından biridir. Küresel ticaret ağları, ulaşım ve lojistik süreçleri ile enerji verimliliği yerinde incelenir."
-      },
-      {
-        "id": "namik-kemal-evi",
-        "city": "Tekirdağ",
-        "district": "Süleymanpaşa",
-        "name": "Namık Kemal Evi",
-        "latitude": 40.9781,
-        "longitude": 27.5153,
-        "grade": 6,
-        "lesson": "Türkçe / Sosyal Bilgiler",
-        "description": "Vatan şairi Namık Kemal'in doğduğu evin anısına inşa edilen müzede millî kültür, edebiyat tarihi ve dönemin yaşam biçimi gözlemlenir."
-      },
-      {
-        "id": "rustem-pasa-camii",
-        "city": "Tekirdağ",
-        "district": "Süleymanpaşa",
-        "name": "Rüstem Paşa Camii",
-        "latitude": 40.9772,
-        "longitude": 27.5117,
-        "grade": 6,
-        "lesson": "Matematik / Din Kültürü ve Ahlak Bilgisi",
-        "description": "Mimar Sinan eseri olan yapıda kubbe geometrisi, simetri, oran-orantı ve Osmanlı vakıf kültürü incelenir."
-      },
+    // 37 Tekirdağ Saha Gözlem Noktası ve 6 Derslik Türkiye Yüzyılı Maarif Modeli Rozet Görevleri
+    const LOCATIONS_DATA = [
       {
         "id": "rakoczi-muzesi",
         "city": "Tekirdağ",
         "district": "Süleymanpaşa",
         "name": "Rakoczi Müzesi",
+        "address": "Ertuğrul Mah., Vali Konağı Cad.",
+        "hours": "Pazartesi kapalı; Salı–Pazar 09:00–12:00 / 13:00–17:00",
         "latitude": 40.9756,
         "longitude": 27.5174,
-        "grade": 7,
-        "lesson": "Sosyal Bilgiler",
-        "description": "Macar bağımsızlık kahramanı II. Ferenc Rakoczi'nin sürgün yıllarını geçirdiği konakta Osmanlı-Macar diplomatik ilişkileri ve kültürel etkileşim incelenir."
+        "grades": [6],
+        "description": "Eski bir Türk konağında yer alan ve Türk-Macar dostluğunu simgeleyen tarihi müzedir. Macar Prensi II. Ferenc Rakoczi'nin anısına düzenlenmiştir.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "7. Ünite • FB.6.7.2.3",
+            "relation": "Geleneksel ahşap ve taş mimariyle inşa edilmiş tarihi konakta doğayla uyumlu, sürdürülebilir malzeme kullanımı gözlemlenir.",
+            "badgeName": "Doğal Mimari Dostu Rozeti",
+            "question": "Tarihi Tekirdağ konaklarında taş ve ahşap gibi doğal malzemelerin kullanılması çevre dostu yaşam açısından neyi ifade eder?",
+            "options": [
+              "Doğayla uyumlu ve sürdürülebilir malzeme kullanımını",
+              "Plastik atıkların artırılmasını",
+              "Enerji israfını",
+              "Geri dönüşümün gereksizliğini"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "1. Öğrenme Alanı: Birlikte Yaşamak",
+            "relation": "Türk-Macar dostluğunu simgeleyen müze üzerinden farklı kültürlerle barış içinde bir arada yaşama ve misafirperverlik değerleri incelenir.",
+            "badgeName": "Kültürlerarası Dostluk Rozeti",
+            "question": "Macar Prensi II. Ferenc Rakoczi'nin Tekirdağ'da misafir edilmesi ve anısına müze kurulması hangi toplumsal değeri simgeler?",
+            "options": [
+              "Kültürel etkileşim ve dostluk",
+              "Yalnızca ticari rekabet",
+              "İçe kapanıklık",
+              "Coğrafi sınırların kapatılması"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "3. Tema: Farklı Dünyalar",
+            "relation": "Farklı kültürlerin yaşam biçimleri karşılaştırılarak müzeyi tanıtan kısa bir gezi yazısı kurgulanır.",
+            "badgeName": "Gezi Yazarı Rozeti",
+            "question": "'Rakoczi Müzesi, diğer konaklara göre daha geniş bir Macar kültürü koleksiyonuna sahiptir.' cümlesinde hangi anlam ilişkisi vardır?",
+            "options": ["Koşul-sonuç", "Karşılaştırma", "Amaç-sonuç", "Pişmanlık"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 6: Life in the World & Culture",
+            "relation": "Ülkeler ve milletler (Turkey/Turkish, Hungary/Hungarian) ile bir turiste müzeyi İngilizce tanıtma görevi uygulanır.",
+            "badgeName": "World Cultures Badge",
+            "question": "Prince Ferenc Rakoczi came from Hungary. What was his nationality?",
+            "options": ["Turkish", "Hungarian", "Japanese", "Italian"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "3. Ünite: Ahlaki Davranışlar",
+            "relation": "Farklı kültür ve inançtan misafirleri sevgi ve saygıyla ağırlama ve hoşgörü ahlakı somutlaştırılır.",
+            "badgeName": "Hoşgörü Elçisi Rozeti",
+            "question": "Farklı kültür ve inançtan misafirleri sevgi ve saygıyla ağırlamak hangi güzel ahlak ilkesinin örneğidir?",
+            "options": ["Hoşgörü ve misafirperverlik", "Ön yargı", "Kibir", "İçe kapanıklık"],
+            "correctIndex": 0
+          }
+        ]
       },
       {
         "id": "tekirdag-arkeoloji-muzesi",
         "city": "Tekirdağ",
         "district": "Süleymanpaşa",
         "name": "Tekirdağ Arkeoloji ve Etnografya Müzesi",
+        "address": "Ertuğrul Mah. (Eski Vali Konağı)",
+        "hours": "Pazartesi kapalı; Salı–Pazar 08:00–17:00",
         "latitude": 40.9765,
         "longitude": 27.5138,
-        "grade": 5,
-        "lesson": "Sosyal Bilgiler",
-        "description": "Trakya bölgesinin antik dönem buluntuları, sikkeleri ve geleneksel el sanatları üzerinden kültürel miras ve tarih bilinci kazandırılır."
+        "grades": [6],
+        "description": "Eski Vali Konağı binasında hizmet veren, bölgenin en kapsamlı arkeolojik ve etnografik koleksiyonlarını barındıran müzedir.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "5. Ünite • FB.6.5.3.2",
+            "relation": "Taş, mermer, metal ve seramikten yapılmış tarihi eserler incelenerek farklı maddelerin yoğunlukları ve dayanıklılıkları karşılaştırılır.",
+            "badgeName": "Madde Analizcisi Rozeti",
+            "question": "Aynı hacme sahip tahta ve mermer iki objeden mermerin daha ağır olması aşağıdakilerden hangisini kanıtlar?",
+            "options": [
+              "Tahtanın yoğunluğu daha büyüktür",
+              "Mermerin yoğunluğu daha büyüktür",
+              "İkisinin yoğunluğu eşittir",
+              "Hacimleri farklıdır"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Matematik",
+            "tag": "2. Tema: İstatistiksel Araştırma Süreci",
+            "relation": "Ziyaretçi sayılarının günlere göre dağılımı üzerinden veri toplama ve aritmetik ortalama hesaplamaları yapılır.",
+            "badgeName": "Veri Analisti Rozeti",
+            "question": "Müzeyi hafta içi 5 günde sırasıyla 40, 50, 60, 50 ve 100 öğrenci ziyaret etmiştir. Bu veri grubunun aritmetik ortalaması kaçtır?",
+            "options": ["50", "55", "60", "65"],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "1. Öğrenme Alanı: Birlikte Yaşamak",
+            "relation": "Yöresel etnografik eşyalar sayesinde geçmişten günümüze aile içi rollerin ve yaşam kültürünün değişimi gözlemlenir.",
+            "badgeName": "Kültürel Bellek Rozeti",
+            "question": "Müzedeki etnografik eşyaları ve geleneksel ev düzenini inceleyen bir öğrenci hangi sonuca ulaşabilir?",
+            "options": [
+              "Sosyal roller tarih boyunca hiç değişmemiştir",
+              "Yaşam kültürü ve aile içi roller zamanla değişim gösterir",
+              "Geçmişte komşuluk ilişkileri yoktur",
+              "Geleneklerin tamamı unutulmuştur"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "1. Ünite: Peygamber ve İlahi Kitap İnancı",
+            "relation": "Etnografya bölümünde sergilenen el yazması eserler üzerinden kutsal metinlere saygı ve yazılı miras bilinci somutlaştırılır.",
+            "badgeName": "Yazılı Miras ve Saygı Rozeti",
+            "question": "Müzede özenle korunan el yazması eserler bize dört büyük ilahi kitaptan sonuncusu olan hangi kutsal kitaba gösterilen saygıyı hatırlatır?",
+            "options": ["Kur'an-ı Kerim", "Tevrat", "Zebur", "İncil"],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "namik-kemal-evi",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Namık Kemal Evi",
+        "address": "Ortacami Mah.",
+        "hours": "Pazar kapalı; Pazartesi–Cumartesi 09:00–12:00 / 13:00–17:00",
+        "latitude": 40.9781,
+        "longitude": 27.5153,
+        "grades": [6],
+        "description": "Vatan Şairi Namık Kemal'in anısını yaşatmak amacıyla geleneksel Tekirdağ evleri örnek alınarak inşa edilmiş müze evidir.",
+        "tasks": [
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "1. Öğrenme Alanı: Birlikte Yaşamak",
+            "relation": "Vatan Şairi Namık Kemal'in eserleri ve hatıraları üzerinden ortak dil, vatan sevgisi ve millî değerlerin toplumsal birliğe katkısı incelenir.",
+            "badgeName": "Millî Birlik Rozeti",
+            "question": "Vatan Şairi Namık Kemal'in eserlerinin toplumda oluşturduğu ortak vatan sevgisi, aşağıdakilerden hangisini doğrudan güçlendirir?",
+            "options": [
+              "Toplumsal birlik ve beraberliği",
+              "Bireysel ayrışmayı",
+              "Kültürel kopukluğu",
+              "Tüketim alışkanlıklarını"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "1. Tema: Dilimizin Zenginliği",
+            "relation": "Müze evinde şiir dili, söz sanatları ve edebiyatımızın zengin söz varlığı yerinde incelenir.",
+            "badgeName": "Söz Sanatları Ustası Rozeti",
+            "question": "'Vatanın bağrına düşman dayadı hançerini' dizesinde vatanın insan gibi 'bağrı' varmış gibi anlatılması hangi söz sanatıdır?",
+            "options": ["Kişileştirme", "Abartma", "Konuşturma", "Tezat"],
+            "correctIndex": 0
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 4: Family Life and Home",
+            "relation": "Geleneksel Tekirdağ evinin odaları ve ahşap mimarisi üzerinden 'There is / There are' kalıbıyla betimleme yapılır.",
+            "badgeName": "Home & Heritage Badge",
+            "question": "Complete the sentence about Namık Kemal House: '_______ traditional wooden rooms in this historic house.'",
+            "options": ["There is", "There are", "It are", "They is"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "2. Ünite: Ramazan ve Oruç",
+            "relation": "Geleneksel Tekirdağ evlerinin yaşam alanları ve mutfak kültürü üzerinden iftar, sahur ve misafirperverlik geleneği kavranır.",
+            "badgeName": "Sofra ve Misafirperverlik Rozeti",
+            "question": "Ramazan ayında oruç tutmak için imsak vaktinden önce kalkılıp yenilen yemeğe ne ad verilir?",
+            "options": ["İftar", "Sahur", "Teravih", "Fitre"],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "tekirdag-fotograf-muzesi",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Tekirdağ Fotoğraf Müzesi",
+        "address": "Ertuğrul Mah., Sefa Sokak",
+        "hours": "Pazartesi ve Salı kapalı; Çarşamba–Pazar 08:00–17:00",
+        "latitude": 40.9775,
+        "longitude": 27.5142,
+        "grades": [6],
+        "description": "Restore edilmiş tarihi bir konakta tarihi fotoğraf makineleri ve kentin geçmişine ışık tutan geniş bir fotoğraf arşivi sunar.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "4. Ünite • FB.6.4.3.1",
+            "relation": "Tarihi fotoğraf makineleri sayesinde ışığın yüzeylerden yansıması, soğurulması ve cisimlerin siyah-beyaz görünme nedenleri keşfedilir.",
+            "badgeName": "Optik ve Işık Rozeti",
+            "question": "Siyah-beyaz fotoğrafları inceleyen bir öğrenci, bir cismin beyaz ışık altında siyah görünmesinin nedenini nasıl açıklar?",
+            "options": [
+              "Tüm ışık renklerini yansıtması",
+              "Üzerine düşen tüm ışık renklerini soğurması",
+              "Sadece mavi ışığı yansıtması",
+              "Işığı hiç etkilememesi"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Matematik",
+            "tag": "3. Tema: Sayılar ve Nicelikler (2)",
+            "relation": "Sergilenen fotoğrafların en-boy oranları ve büyütme/küçültme yüzdeleri üzerinden oran kavramı somutlaştırılır.",
+            "badgeName": "Oran ve Kadraj Rozeti",
+            "question": "Müzede sergilenen dikdörtgen bir fotoğrafın kısa kenarı 20 cm, uzun kenarı 30 cm'dir. Kısa kenarın uzun kenara oranı en sade hâliyle kaçtır?",
+            "options": ["1/2", "2/3", "3/4", "3/2"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "6. Öğrenme Alanı: Teknoloji ve Sosyal Bilimler",
+            "relation": "Görsel iletişim teknolojilerinin gelişimi ve fotoğraf sanatında telif haklarının önemi incelenir.",
+            "badgeName": "Telif ve Emeğe Saygı Rozeti",
+            "question": "Bir fotoğrafçının çektiği özgün fotoğrafı izinsiz kopyalayıp ticari amaçla kullanmak hangi hakkın ihlalidir?",
+            "options": ["Seyahat hakkı", "Telif hakkı", "Barınma hakkı", "Eğitim hakkı"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "4. Tema: İletişim ve Sosyal İlişkiler",
+            "relation": "Tarihi fotoğraf arşivi üzerinden görsel okuma becerisi ve dönemin sosyal ilişkilerini yorumlama çalışması yapılır.",
+            "badgeName": "Görsel Okur Rozeti",
+            "question": "Tarihi bir fotoğrafa bakarak dönemin giyim tarzı ve yaşamı hakkında çıkarım yapmak hangi beceriyle doğrudan ilgilidir?",
+            "options": ["Görsel okuma", "Hızlı yazma", "Ezberleme", "Sesli okuma"],
+            "correctIndex": 0
+          }
+        ]
       },
       {
         "id": "ibrahim-balaban-muzesi",
         "city": "Tekirdağ",
         "district": "Süleymanpaşa",
         "name": "İbrahim Balaban Müzesi",
+        "address": "Ertuğrul Mah., Sefa Sokak",
+        "hours": "Hafta içi ve hafta sonu ziyaret saatleri müze müdürlüğüne göre değişir",
         "latitude": 40.9779,
-        "longitude": 27.5145,
-        "grade": 6,
-        "lesson": "Görsel Sanatlar / Türkçe",
-        "description": "Toplumsal gerçekçi resim sanatının öncülerinden İbrahim Balaban'ın eserleri, Anadolu insanı teması ve edebiyat dünyasıyla kurduğu yaratıcı bağ incelenir."
+        "longitude": 27.5146,
+        "grades": [6],
+        "description": "Ressam İbrahim Balaban'ın Anadolu insanını ve doğayı anlatan tablolarının ve özel eşyalarının sergilendiği sanat müzesidir.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "4. Ünite • FB.6.4.3.2",
+            "relation": "Sergilenen tablolardaki renkler üzerinden cisimlerin hangi rengi yansıtıyorsa o renkte göründüğü sanat-bilim ilişkisiyle incelenir.",
+            "badgeName": "Renklerin Bilimi Rozeti",
+            "question": "Müzedeki bir tabloda kırmızı boyalı bir alanın beyaz ışık altında kırmızı görünmesinin sebebi nedir?",
+            "options": [
+              "Sadece kırmızı ışığı soğurması",
+              "Kırmızı ışığı yansıtıp diğer renkleri soğurması",
+              "Tüm renkleri eşit yansıtması",
+              "Işık kaynağı olması"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "6. Öğrenme Alanı: Teknoloji ve Sosyal Bilimler",
+            "relation": "Özgün sanat eserlerinin korunması, emeğe saygı ve fikir-sanat eserlerinde telif hakkı bilinci somutlaştırılır.",
+            "badgeName": "Sanat ve Fikir Hakları Rozeti",
+            "question": "Ressam İbrahim Balaban'ın eserlerinin izinsiz çoğaltılmasının yasak olması hangi temel değere hizmet eder?",
+            "options": [
+              "Sanatçının emeğine saygı ve fikir haklarının korunmasına",
+              "Sanatın gizlenmesine",
+              "Müzelerin kapatılmasına",
+              "Eserlerin unutulmasına"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "4. Tema: İletişim ve Sosyal İlişkiler",
+            "relation": "Tablolardan ana fikir çıkarma ve duyguları yansıtan ünlem/betimleme cümleleri kurma çalışması yapılır.",
+            "badgeName": "Sanat ve İfade Rozeti",
+            "question": "'Ne kadar canlı ve etkileyici bir tablo!' cümlesinin sonuna duygu bildirdiği için hangi noktalama işareti konulmuştur?",
+            "options": ["Soru işareti", "Ünlem işareti", "İki nokta", "Kısa çizgi"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 2: Classroom Life and Learning",
+            "relation": "Resim koleksiyonları incelenerek görsel okuma ve beğenileri İngilizce sıfatlarla ifade etme etkinliği uygulanır.",
+            "badgeName": "Visual Learner Badge",
+            "question": "You see a very bright and colourful painting at İbrahim Balaban Museum. Which word describes it best?",
+            "options": ["Boring", "Colourful", "Hungry", "Sleepy"],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "rustem-pasa-camii",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Rüstem Paşa Camii",
+        "address": "Ertuğrul Mah., Mimar Sinan Cad.",
+        "hours": "İbadet ve ziyarete açık",
+        "latitude": 40.9772,
+        "longitude": 27.5117,
+        "grades": [6],
+        "description": "16. yüzyılda Mimar Sinan tarafından inşa edilen, fildişi kakmalı giriş kapısı, mermer şadırvanı ve kubbe mimarisiyle öne çıkan Osmanlı eseridir.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "2. Ünite • FB.6.2.1.2",
+            "relation": "Kesme taş ve kubbeli mimaride taşların birbirine uyguladığı kuvvetlerin nasıl dengelenip yapıyı yüzyıllardır ayakta tuttuğu incelenir.",
+            "badgeName": "Mimari Denge Gözlemcisi Rozeti",
+            "question": "Mimar Sinan'ın kesme taş ve kubbe mimarisinde taşların yüzyıllardır hareket etmeden durması hangi kuvvet durumuna örnektir?",
+            "options": [
+              "Dengelenmiş kuvvetler",
+              "Dengelenmemiş kuvvetler",
+              "Artan süratli hareket",
+              "Sadece çekme kuvveti"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Matematik",
+            "tag": "5. Tema: Geometrik Şekiller",
+            "relation": "Tarihi mimari yapılardaki kemerler, sekizgen şadırvan planı ve taş yüzeylerdeki bütünler/tümler açılar gözlemlenir.",
+            "badgeName": "Açı ve Çokgen Kaşifi Rozeti",
+            "question": "Tarihi şadırvanın köşesindeki iki komşu açı birbirini 180°'ye tamamlıyor (bütünler açılar). Açılardan biri 115° ise diğeri kaç derecedir?",
+            "options": ["55°", "65°", "75°", "85°"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "3. Öğrenme Alanı: Ortak Mirasımız",
+            "relation": "Mimar Sinan külliyesi üzerinden ibadet (cami), eğitim (medrese) ve ticaret (bedesten) kurumlarının bütünlüğü gözlemlenir.",
+            "badgeName": "Külliye ve Miras Rozeti",
+            "question": "Osmanlı döneminde cami, medrese ve bedestenin bir arada bulunduğu külliye yapısı hangi kurumların bütünlüğünü gösterir?",
+            "options": [
+              "İbadet, eğitim ve ticaret",
+              "Sadece askeri savunma",
+              "Yalnızca konaklama",
+              "Sadece tarım faaliyetleri"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 6: Life in the World & Culture",
+            "relation": "Osmanlı dönemi mimari eserleri incelenerek geçmiş zamanla ('built in...') kısa kültürel miras tanıtım cümleleri kurulur.",
+            "badgeName": "Historic Landmark Badge",
+            "question": "Mimar Sinan _______ Rüstem Paşa Mosque in the 16th century.",
+            "options": ["built", "eats", "sleeps", "swims"],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "5. Ünite: Kültürümüzde Dinî Motifler",
+            "relation": "Fildişi kakmalı kapı, mermer şadırvan ve kubbe mimarisiyle vakıf kültürünün mimarideki dinî motifleri incelenir.",
+            "badgeName": "Vakıf Kültürü Rozeti",
+            "question": "İnsanların ücretsiz yararlanması için cami, medrese, şadırvan ve çeşme gibi hayır eserlerinin yaptırılması kültürümüzde hangi geleneğin ürünüdür?",
+            "options": ["Vakıf kültürü", "Göçebe yaşam", "Tüketim kültürü", "Bireysel mülkiyet"],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "tarihi-rustempasa-medresesi",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Tarihi Rüstempaşa Medresesi",
+        "address": "Ertuğrul Mah.",
+        "hours": "Dışarıdan ve açık alanlardan ziyaret edilebilir",
+        "latitude": 40.9769,
+        "longitude": 27.5123,
+        "grades": [6],
+        "description": "Rüstem Paşa Külliyesi'nin bir parçası olarak Ertuğrul Mahallesi'nde yer alan tarihi eğitim yapısıdır.",
+        "tasks": [
+          {
+            "subject": "Matematik",
+            "tag": "4. Tema: İşlemlerle Cebirsel Düşünme",
+            "relation": "Külliyedeki kesme taş dizilimleri ve revak sıralarındaki tekrar eden mimari desenler şekil örüntüsü olarak incelenir.",
+            "badgeName": "Örüntü Mimarı Rozeti",
+            "question": "Külliyenin taş duvarındaki bir motif 1. adımda 4, 2. adımda 7, 3. adımda 10 taşla oluşturuluyor. Bu örüntünün n. adımındaki taş sayısını veren cebirsel ifade hangisidir?",
+            "options": ["3n + 1", "4n − 1", "2n + 2", "n + 3"],
+            "correctIndex": 0
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 1: School Life",
+            "relation": "Tarihi medrese ile günümüzdeki modern okullar karşılaştırılarak geçmişte ve günümüzde okul hayatı üzerine İngilizce cümleler kurulur.",
+            "badgeName": "History Learner Badge",
+            "question": "Rüstempaşa Madrasah was an old school in the past. Which word means 'eğitim' in English?",
+            "options": ["Kitchen", "Education", "Weather", "Holiday"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "1. Ünite: Peygamber ve İlahi Kitap İnancı",
+            "relation": "Medrese geleneğinde ilim öğrenmenin önemi ve vahyin insanlara ulaştırılması (tebliğ) yerinde gözlemlenir.",
+            "badgeName": "İlim ve Tebliğ Rozeti",
+            "question": "Peygamberlerin Allah'tan aldıkları vahiyleri insanlara eksiksiz olarak bildirmesine ne ad verilir?",
+            "options": ["İsmet", "Tebliğ", "Fetanet", "Sıdk"],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "tarihi-bedesten-carsisi",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Tarihi Bedesten Çarşısı",
+        "address": "Ertuğrul Mah., Bedesten Sokak",
+        "hours": "Her gün 08:30–20:00",
+        "latitude": 40.9775,
+        "longitude": 27.5112,
+        "grades": [6],
+        "description": "Mimar Sinan'ın inşa ettiği Rüstem Paşa Külliyesi'nin ticari bölümü olup kesme taş ve kubbeli mimarisiyle dikkat çeken tarihi kapalı çarşıdır.",
+        "tasks": [
+          {
+            "subject": "Matematik",
+            "tag": "3. Tema: Sayılar ve Nicelikler (2)",
+            "relation": "Çarşıdaki fiyat etiketleri, ondalık gösterimler ve indirim yüzdeleri günlük hayatla ilişkilendirilir.",
+            "badgeName": "Çarşı Hesap Uzmanı Rozeti",
+            "question": "Bedesten'de 200 TL'ye satılan el yapımı bir hediyelik eşyaya %15 indirim yapılırsa yeni satış fiyatı kaç TL olur?",
+            "options": ["160 TL", "170 TL", "180 TL", "185 TL"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "5. Öğrenme Alanı: Hayatımızdaki Ekonomi",
+            "relation": "Geleneksel çarşıda esnaflık kültürü, üretim-dağıtım-tüketim zinciri ve bilinçli tüketici hakları incelenir.",
+            "badgeName": "Bilinçli Tüketici Rozeti",
+            "question": "Bedesten'de alışveriş yapan bilinçli bir tüketicinin aşağıdakilerden hangisini yapması beklenir?",
+            "options": [
+              "Fiş veya fatura almadan çıkmak",
+              "Ürünün fiyat ve kalitesini kontrol edip fiş almak",
+              "İhtiyacı olmayan ürünleri plansız almak",
+              "Son kullanma tarihine bakmamak"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 5: Life in the Neighbourhood & City",
+            "relation": "Tarihi kapalı çarşıda mağaza türleri ve alışveriş diyalogları (How much is this?) canlandırılır.",
+            "badgeName": "Smart Shopper Badge",
+            "question": "You want to learn the price of a souvenir at Bedesten Bazaar. What do you ask?",
+            "options": ["Where are you from?", "How much is this?", "What is your job?", "How old is it?"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "4. Ünite: Peygamberliğinden Önce Hz. Muhammed",
+            "relation": "Geleneksel çarşı esnaflığı üzerinden Hz. Muhammed'in (s.a.v.) ticaret ahlakı ve güvenilirlik (Muhammedü'l-Emin) ilkeleri incelenir.",
+            "badgeName": "Dürüstlük ve Güven Rozeti",
+            "question": "Hz. Muhammed'in (s.a.v.) gençlik yıllarındaki ticaretinde dürüst ve güvenilir olması sebebiyle Mekkeliler ona hangi unvanı vermiştir?",
+            "options": ["Muhammedü'l-Emin", "Hatemü'l-Enbiya", "İmam", "Halife"],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "sehitler-abidesi",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Şehitler Abidesi",
+        "address": "Zafer Mah., Muratlı Cad.",
+        "hours": "24 saat ziyarete açık",
+        "latitude": 40.9855,
+        "longitude": 27.5105,
+        "grades": [6],
+        "description": "Tekirdağ'ın fethi sırasında şehit düşenlerin anısına yapılmış mermer kaideli anıttır.",
+        "tasks": [
+          {
+            "subject": "Matematik",
+            "tag": "6. Tema: Geometrik Nicelikler",
+            "relation": "Anıtın yer aldığı park ve mermer kaide alanları üzerinden paralelkenar ve üçgen alan hesaplamaları yapılır.",
+            "badgeName": "Geometrik Alan Rozeti",
+            "question": "Anıt çevresindeki paralelkenar biçimli çiçek tarhının tabanı 10 m, yüksekliği 6 m'dir. Bu çiçek tarhının alanı kaç m²'dir?",
+            "options": ["30 m²", "32 m²", "60 m²", "120 m²"],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "2. Tema: Bağımsızlık Yolu",
+            "relation": "Anıttaki yazıtlar okunarak ana duygu, vatan sevgisi ve büyük harflerin yazım kuralları incelenir.",
+            "badgeName": "Yazım Kuralları Bekçisi Rozeti",
+            "question": "Aşağıdaki cümlelerin hangisinde büyük harflerin yazımıyla ilgili bir yanlışlık yapılmamıştır?",
+            "options": [
+              "Tekirdağ'daki şehitler abidesini gezdik.",
+              "Tekirdağ'daki Şehitler Abidesi'ni gezdik.",
+              "tekirdağ'daki Şehitler Abidesi'ni gezdik.",
+              "Tekirdağdaki Şehitler abidesini gezdik."
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "3. Ünite: Ahlaki Davranışlar",
+            "relation": "Vatanımız için canını feda eden şehitleri anmak üzerinden vatan sevgisi ve emanet bilinci kavranır.",
+            "badgeName": "Vatan ve Emanet Rozeti",
+            "question": "Vatanımız için canını feda eden şehitleri ve öncü isimleri anmak bizde hangi ahlaki değeri güçlendirir?",
+            "options": ["Vatan sevgisi ve emanet bilinci", "Bencillik", "Sorumsuzluk", "İsraf"],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "namik-kemal-heykeli",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Namık Kemal Heykeli",
+        "address": "Ortacami Mah. (Namık Kemal Parkı)",
+        "hours": "24 saat ziyarete açık",
+        "latitude": 40.9762,
+        "longitude": 27.5158,
+        "grades": [6],
+        "description": "Şairin adını taşıyan park alanında yer alan ve 1949 yılında yaptırılan anıtsal heykeldir.",
+        "tasks": [
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 5: Life in the Neighbourhood & City",
+            "relation": "Kent merkezindeki park ve heykeller referans noktası olarak kullanılarak yer edatlarıyla konum cümleleri kurulur.",
+            "badgeName": "Landmark Locator Badge",
+            "question": "Complete the sentence: 'The Namık Kemal Statue is _______ the park.'",
+            "options": ["in", "at night", "under the car", "yesterday"],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "namik-kemal-aniti",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Namık Kemal Anıtı",
+        "address": "Ortacami Mah., Namık Kemal Cad.",
+        "hours": "24 saat ziyarete açık",
+        "latitude": 40.9783,
+        "longitude": 27.5149,
+        "grades": [6],
+        "description": "Namık Kemal'in doğduğu evin yerine 1908 yılında yaptırılmış tarihi anıttır.",
+        "tasks": [
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "1. Öğrenme Alanı: Birlikte Yaşamak",
+            "relation": "Kültürel bağların ve millî değerlerin toplumsal birlik ve beraberliğe etkisi incelenir.",
+            "badgeName": "Kültürel Bağlar Rozeti",
+            "question": "Şehir meydanlarında edebiyatçı ve fikir insanlarının anısına anıtlar dikilmesinin temel amacı nedir?",
+            "options": [
+              "Ortak kültürel hafızayı ve millî değerleri yaşatmak",
+              "Trafik akışını yavaşlatmak",
+              "Sadece turist sayısını sınırlamak",
+              "Yeşil alanları azaltmak"
+            ],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "sari-kosk",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Tekirdağ Belediyesi Hizmet Binası (Sarı Köşk)",
+        "address": "Ertuğrul Mah., Vali Konağı Cad.",
+        "hours": "Hafta içi mesai saatlerinde dışarıdan ve bahçesinden görülebilir",
+        "latitude": 40.9752,
+        "longitude": 27.5168,
+        "grades": [6],
+        "description": "1918–1921 yılları arasında inşa edilmiş, tavan süslemeleri ve ahşap detaylarıyla öne çıkan tarihi bir yönetim yapısıdır.",
+        "tasks": [
+          {
+            "subject": "Matematik",
+            "tag": "4. Tema: İşlemlerle Cebirsel Düşünme",
+            "relation": "Tarihi konağın tavan süslemeleri ve ahşap detaylarındaki tekrar eden motifler üzerinden cebirsel genelleme yapılır.",
+            "badgeName": "Cebirsel Motif Rozeti",
+            "question": "Tarihi konağın tavanındaki her bir kare bölmeye 'x' adet ahşap çıta yerleştiriliyor. 6 bölme ve fazladan 5 kenar çıtası kullanıldığında toplam çıta sayısı nasıl ifade edilir?",
+            "options": ["5x + 6", "6x + 5", "11x", "6(x + 5)"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "6. Tema: Lider Ruhlar",
+            "relation": "Kentin yönetim tarihinde iz bırakmış yapılar üzerinden görüşünü gerekçelendirme ve düşünce yazısı etkinlikleri yapılır.",
+            "badgeName": "Düşünce ve Gerekçe Rozeti",
+            "question": "'Tarihi binaları korumalıyız çünkü onlar geçmişimizle bağ kurmamızı sağlar.' cümlesinde yazar ne yapmıştır?",
+            "options": [
+              "Görüşünü gerekçelendirmiştir",
+              "Sadece soru sormuştur",
+              "Olay anlatmıştır",
+              "Betimleme yapmıştır"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 4: Family Life and Home",
+            "relation": "Geleneksel ve modern yapılar arasındaki mimari farklar temel İngilizce sıfatlarla tanımlanır.",
+            "badgeName": "Architecture Vocab Badge",
+            "question": "Sarı Köşk is a historic yellow mansion. Which word is the opposite of 'historic / old'?",
+            "options": ["Wooden", "Modern", "Big", "Beautiful"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "5. Ünite: Kültürümüzde Dinî Motifler",
+            "relation": "Tarihi konaklardaki ahşap ve tavan süslemeleri üzerinden kültürümüzde sanat ve süslemedeki dinî-manevi motifler incelenir.",
+            "badgeName": "Sanat ve Maneviyat Rozeti",
+            "question": "Kültürümüzde ahşap süsleme, hat, tezhip, edebiyat ve musikide dinî motiflerin yer alması neyi gösterir?",
+            "options": [
+              "Dinin sanat ve kültür hayatımızı zenginleştirdiğini",
+              "Sanatın dinden tamamen kopuk olduğunu",
+              "Geleneksel sanatların yasaklandığını",
+              "Edebiyatta değerlere yer verilmediğini"
+            ],
+            "correctIndex": 0
+          }
+        ]
       },
       {
         "id": "yahya-kemal-kultur-merkezi",
         "city": "Tekirdağ",
         "district": "Süleymanpaşa",
-        "name": "Yahya Kemal Beyatlı Kültür Merkezi",
+        "name": "Tekirdağ Yahya Kemal Beyatlı Kültür Merkezi",
+        "address": "Cumhuriyet Mah.",
+        "hours": "Etkinlik takvimine göre değişir",
         "latitude": 40.9632,
         "longitude": 27.4938,
-        "grade": 7,
-        "lesson": "Türkçe / Sosyal Bilgiler",
-        "description": "Çocukluk yıllarını Tekirdağ'da geçiren usta şair Yahya Kemal Beyatlı'nın eserleri üzerinden şehir kültürü, tarih bilinci ve Türk şiiri incelenir."
+        "grades": [6],
+        "description": "Konser, tiyatro, sergi ve kültürel etkinliklerin düzenlendiği kentin ana kültür merkezidir.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "6. Ünite • FB.6.6.2.1",
+            "relation": "Tiyatro ve konser salonlarındaki sahne ışıklandırma sistemlerinde ampullerin parlaklığının direnç ile kontrolü incelenir.",
+            "badgeName": "Direnç ve Işık Kontrolü Rozeti",
+            "question": "Sahne aydınlatmasında kullanılan bir devrede ampul parlaklığını azaltmak için iletken telde hangi değişiklik yapılabilir?",
+            "options": [
+              "Telin uzunluğunu artırmak",
+              "Teli kalınlaştırmak",
+              "Daha az dirençli tel kullanmak",
+              "Pil sayısını artırmak"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Matematik",
+            "tag": "1. Tema: Sayılar ve Nicelikler (1)",
+            "relation": "Konser ve tiyatro salonlarındaki koltuk sıralarının belirli sayılara bölünebilirliği incelenir.",
+            "badgeName": "Bölünebilme Ustası Rozeti",
+            "question": "Kültür merkezindeki 432 koltuklu tiyatro salonunda bilet numaraları inceleniyor. 432 sayısı aşağıdakilerden hangisine kalansız bölünemez?",
+            "options": ["2", "3", "5", "9"],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "1. Öğrenme Alanı: Birlikte Yaşamak",
+            "relation": "Ortak kültürel etkinliklerin toplumda dayanışma ve ortak aidiyeti nasıl güçlendirdiği gözlemlenir.",
+            "badgeName": "Ortak Kültür Elçisi Rozeti",
+            "question": "Kültür merkezlerinde düzenlenen ortak tiyatro ve sergiler toplum yaşamına nasıl katkı sağlar?",
+            "options": [
+              "İnsanlar arası iletişimi azaltır",
+              "Ortak aidiyet ve toplumsal dayanışmayı artırır",
+              "Sadece tek bir yaş grubuna hitap eder",
+              "Kültürel çeşitliliği engeller"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "1. Tema: Dilimizin Zenginliği",
+            "relation": "Tiyatro ve şiir dinletileri üzerinden güzel konuşma, vurgu-tonlama ve diksiyon gözlemlenir.",
+            "badgeName": "Etkili Konuşma Rozeti",
+            "question": "Kültür merkezinde sahneye çıkıp şiir okuyan bir öğrencinin dinleyicileri etkilemesi için hangisine özellikle dikkat etmesi gerekir?",
+            "options": [
+              "Çok hızlı ve tekdüze okumaya",
+              "Uygun vurgu, tonlama ve diksiyona",
+              "Sadece fısıltıyla konuşmaya",
+              "Noktalama işaretlerini yok saymaya"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 2: Classroom Life and Learning",
+            "relation": "Öğrenciler sevdikleri sanat ve öğrenme etkinliklerini 'I enjoy / I prefer' kalıplarıyla İngilizce ifade eder.",
+            "badgeName": "Art & Culture Fan Badge",
+            "question": "Which sentence correctly expresses a student's preference at the cultural centre?",
+            "options": [
+              "I enjoy watching theatre plays.",
+              "I enjoying watch theatre.",
+              "She like concert.",
+              "We prefers exhibition."
+            ],
+            "correctIndex": 0
+          }
+        ]
       },
       {
-        "id": "corlu-kalesi",
+        "id": "tekirdag-bilsem",
         "city": "Tekirdağ",
-        "district": "Çorlu",
-        "name": "Çorlu Kalesi Kalıntıları",
-        "latitude": 41.1631,
-        "longitude": 27.7989,
-        "grade": 5,
-        "lesson": "Sosyal Bilgiler",
-        "description": "Trakya'nın tarihi geçiş güzergâhında yer alan savunma yapısında şehirleşme tarihi ve coğrafi konumun stratejik önemi değerlendirilir."
+        "district": "Süleymanpaşa",
+        "name": "Tekirdağ Bilim ve Sanat Merkezi (BİLSEM)",
+        "address": "Hürriyet Mah., Öğretmenler Cad.",
+        "hours": "Hafta içi 08:00–20:30, Cumartesi 08:00–17:30; Pazar kapalı",
+        "latitude": 40.9885,
+        "longitude": 27.5425,
+        "grades": [6],
+        "description": "Özel yetenekli öğrencilere bilim ve sanat alanlarında proje ve laboratuvar temelli eğitim veren MEB'e bağlı merkezdir.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "6. Ünite • FB.6.6.1.1",
+            "relation": "İletken-yalıtkan maddeleri test eden elektrik devreleri ve deney düzenekleri yerinde gözlemlenir.",
+            "badgeName": "Devre Kaşifi Rozeti",
+            "question": "Basit bir elektrik devresinde test uçlarına aşağıdaki maddelerden hangisi bağlanırsa ampul ışık verir?",
+            "options": ["Plastik cetvel", "Cam çubuk", "Bakır tel", "Tahta kaşık"],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Matematik",
+            "tag": "7. Tema: Olasılık (Veriden Olasılığa)",
+            "relation": "Atölye seçimleri üzerinden eş olasılıklı olaylar ve 0–1 arası olasılık spektrumu modellenir.",
+            "badgeName": "Olasılık Analisti Rozeti",
+            "question": "BİLSEM'de eşit kontenjanlı 4 farklı atölye (Fen, Matematik, Robotik, Sanat) arasından rastgele birini seçen öğrencinin Robotik atölyesine düşme olasılığı kaçtır?",
+            "options": ["1/2", "1/3", "1/4", "1"],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "6. Öğrenme Alanı: Teknoloji ve Sosyal Bilimler",
+            "relation": "Bilimsel araştırmalar ve yenilikçi projeler üzerinden yeni buluşların patent haklarıyla korunması incelenir.",
+            "badgeName": "Patent ve İnovasyon Rozeti",
+            "question": "Bilimsel laboratuvarlarda geliştirilen özgün bir teknolojik buluşun yasal olarak koruma altına alınması için ne alınmalıdır?",
+            "options": ["Ehliyet", "Patent", "Pasaport", "Bilet"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 1: School Life",
+            "relation": "Eğitim kurumlarının çalışma saatleri üzerinden İngilizce saat söyleme (telling the time) çalışması yapılır.",
+            "badgeName": "Timekeeper Badge",
+            "question": "BİLSEM opens at 08:00 on weekdays. What time does it open?",
+            "options": ["At eight o'clock", "At half past nine", "At noon", "At midnight"],
+            "correctIndex": 0
+          }
+        ]
       },
       {
-        "id": "suleymaniye-camii-corlu",
+        "id": "tekirdag-nku",
         "city": "Tekirdağ",
-        "district": "Çorlu",
-        "name": "Çorlu Süleymaniye Camii",
-        "latitude": 41.1584,
-        "longitude": 27.8012,
-        "grade": 7,
-        "lesson": "Din Kültürü ve Ahlak Bilgisi / Matematik",
-        "description": "Kanuni Sultan Süleyman döneminde yaptırılan camide klasik dönem taş işçiliği, çokgen yapılar ve ibadethane mimarisi gözlemlenir."
+        "district": "Süleymanpaşa",
+        "name": "Tekirdağ Namık Kemal Üniversitesi",
+        "address": "Namık Kemal Kampüs Cad. (Değirmenaltı)",
+        "hours": "Hafta içi 08:30–17:30; hafta sonu kapalı",
+        "latitude": 40.9935,
+        "longitude": 27.5842,
+        "grades": [6],
+        "description": "Bilimsel araştırmalar, laboratuvarlar ve akademik etkinlikler açısından kentin en büyük eğitim ve bilim yerleşkesidir.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "1. Ünite • FB.6.1.1.1",
+            "relation": "Bilimsel araştırma merkezlerinde Güneş sistemi ve gezegen modelleri incelenir.",
+            "badgeName": "Gök Bilimci Rozeti",
+            "question": "Güneş sistemindeki gezegenleri inceleyen bir öğrenci, Güneş'e en yakın dört gezegenin ortak özelliğini nasıl sınıflandırır?",
+            "options": [
+              "Gazsal ve halkalı olmaları",
+              "Karasal (kayalık) yapıda olmaları",
+              "En büyük hacme sahip olmaları",
+              "Güneş'e en uzak yörüngede bulunmaları"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "5. Tema: Bilim ve Teknoloji",
+            "relation": "Bilim insanlarının çalışma süreçleri üzerine neden-sonuç ve amaç-sonuç cümleleri incelenir.",
+            "badgeName": "Bilim Yazarı Rozeti",
+            "question": "'Yeni bir deney tasarlamak amacıyla laboratuvara gittik.' cümlesinde hangi anlam ilişkisi vardır?",
+            "options": ["Neden-sonuç", "Amaç-sonuç", "Koşul-sonuç", "Karşılaştırma"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 8: Life in the Universe & Future",
+            "relation": "Laboratuvarlar ve uzay gözlem araçları üzerinden İngilizce bilim kelimeleri pekiştirilir.",
+            "badgeName": "Universe Explorer Badge",
+            "question": "Scientists use a _______ to observe planets and stars in the universe.",
+            "options": ["spoon", "telescope", "pillow", "backpack"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "5. Ünite: Kültürümüzde Dinî Motifler",
+            "relation": "İslam medeniyetinin ilme ve araştırmaya verdiği değerin modern bilim kurumlarındaki yansıması değerlendirilir.",
+            "badgeName": "İlim Yolcusu Rozeti",
+            "question": "Kur'an-ı Kerim'in ilk emrinin 'Oku!' olması, kültürümüzde aşağıdakilerden hangisine verilen önemi doğrudan vurgular?",
+            "options": [
+              "İlim, araştırma ve öğrenmeye",
+              "Sadece ticarete",
+              "Çalışmadan beklemeye",
+              "Bilgiyi gizlemeye"
+            ],
+            "correctIndex": 0
+          }
+        ]
       },
       {
-        "id": "erikli-sahili-falezler",
+        "id": "tekirdag-buyuksehir-belediyesi",
         "city": "Tekirdağ",
-        "district": "Şarköy",
-        "name": "Uçmakdere ve Yamaç Paraşütü Alanı",
-        "latitude": 40.7885,
-        "longitude": 27.3621,
-        "grade": 8,
-        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
-        "description": "Ganos Dağları'nın Marmara Denizi ile buluştuğu bölgede hava akımları, basınç farkları, rüzgâr oluşumu ve yeryüzü şekilleri incelenir."
-      },
-      {
-        "id": "murefte-bagcilik",
-        "city": "Tekirdağ",
-        "district": "Şarköy",
-        "name": "Mürefte Kıyı Şeridi ve Tarım Alanları",
-        "latitude": 40.6682,
-        "longitude": 27.2465,
-        "grade": 5,
-        "lesson": "Sosyal Bilgiler / Fen Bilimleri",
-        "description": "Mikroklima iklim özelliklerinin tarımsal üretime etkisi ve kıyı ekosistemindeki bitki örtüsü çeşitliliği gözlemlenir."
-      },
-      {
-        "id": "hora-feneri",
-        "city": "Tekirdağ",
-        "district": "Şarköy",
-        "name": "Hora Feneri (Hoşköy)",
-        "latitude": 40.7186,
-        "longitude": 27.3228,
-        "grade": 7,
-        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
-        "description": "1861 yılında inşa edilen tarihi deniz fenerinde ışığın kırılması, özel mercek sistemleri (optik) ve Marmara deniz ulaşım tarihi incelenir."
-      },
-      {
-        "id": "perinthos-antik-kenti",
-        "city": "Tekirdağ",
-        "district": "Marmaraereğlisi",
-        "name": "Perinthos Antik Kenti",
+        "district": "Süleymanpaşa",
+        "name": "Tekirdağ Büyükşehir Belediyesi",
+        "address": "Atatürk Mah., 57. Alay Cad.",
+        "hours": "Hafta içi 08:00–17:00; hafta sonu kapalı",
         "latitude": 40.9712,
-        "longitude": 27.9554,
-        "grade": 5,
-        "lesson": "Sosyal Bilgiler / Görsel Sanatlar",
-        "description": "Trakya'nın antik liman başkentlerinden biri olan yerleşimde arkeolojik kazı bilimi, antik tiyatro mimarisi, mozaik sanatı ve deniz ticareti incelenir."
+        "longitude": 27.5355,
+        "grades": [6],
+        "description": "Kentin modern kamu binalarından biri olarak Atatürk Mahallesi'nde yer alan ana belediye hizmet yerleşkesidir.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "4. Ünite • FB.6.4.1.1",
+            "relation": "Modern binanın pürüzsüz cam cephelerinde düzgün yansıma olayları gözlemlenir.",
+            "badgeName": "Güneş ve Yansıma Rozeti",
+            "question": "Modern binaların pürüzsüz cam cephelerinde paralel gelen güneş ışınlarının yine paralel yansıması hangi yansıma türüdür?",
+            "options": ["Dağınık yansıma", "Düzgün yansıma", "Soğurulma", "Kırılma"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Matematik",
+            "tag": "2. Tema: İstatistiksel Araştırma Süreci",
+            "relation": "Kentin ilçelere göre park ve yeşil alan verileri üzerinden açıklık hesaplamaları yapılır.",
+            "badgeName": "İstatistik Kaşifi Rozeti",
+            "question": "Tekirdağ'ın 5 farklı ilçesindeki park sayıları 12, 18, 25, 14 ve 31 olarak kaydedilmiştir. Bu veri grubunun açıklığı (en büyük değer − en küçük değer) kaçtır?",
+            "options": ["13", "17", "19", "21"],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "4. Öğrenme Alanı: Yaşayan Demokrasimiz",
+            "relation": "Yerel yönetimlerin görevleri ve demokratik seçimlerin önemi gözlemlenir.",
+            "badgeName": "Demokrasi ve Katılım Rozeti",
+            "question": "Belediye başkanlarının halk tarafından seçimle belirlenmesi demokrasinin hangi temel ilkesiyle doğrudan ilgilidir?",
+            "options": [
+              "Millî egemenlik ve katılım",
+              "Saltanat yönetimi",
+              "Tek kişinin karar alması",
+              "Kuralsızlık"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 5: Life in the Neighbourhood & City",
+            "relation": "Kamu kurumlarının İngilizce adları ve harita üzerinde yön tarifi (Go straight ahead, turn right) çalışılır.",
+            "badgeName": "City Guide Badge",
+            "question": "A tourist asks: 'Excuse me, how can I get to the Municipality?' Which answer gives directions?",
+            "options": [
+              "It is sunny today.",
+              "Go straight ahead and turn right.",
+              "I like music.",
+              "She is a doctor."
+            ],
+            "correctIndex": 1
+          }
+        ]
       },
       {
-        "id": "gungormez-magaralari",
+        "id": "tekirdag-zabita-noktasi",
         "city": "Tekirdağ",
-        "district": "Saray",
-        "name": "Güngörmez Mağaraları",
-        "latitude": 41.4882,
-        "longitude": 27.9715,
-        "grade": 6,
-        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
-        "description": "Istranca (Yıldız) Dağları eteklerindeki doğal mağara sisteminde karstik yer şekilleri, yer altı sularının aşındırma etkisi ve mağara ekosistemi gözlemlenir."
+        "district": "Süleymanpaşa",
+        "name": "Tekirdağ Büyükşehir Belediyesi Zabıta Noktası",
+        "address": "Ertuğrul Mah., Taş Merdivenler Sokak",
+        "hours": "24 saat açık",
+        "latitude": 40.9768,
+        "longitude": 27.5131,
+        "grades": [6],
+        "description": "Süleymanpaşa merkezde Ertuğrul Mahallesi'nde bulunan 24 saat açık belediye denetim ve hizmet noktasıdır.",
+        "tasks": [
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "4. Öğrenme Alanı: Yaşayan Demokrasimiz",
+            "relation": "Toplumsal düzenin korunması ve kent kurallarının uygulanmasında kamu görevlilerinin rolü incelenir.",
+            "badgeName": "Hak ve Sorumluluk Rozeti",
+            "question": "Zabıta ekiplerinin kent kurallarını denetlemesi ve pazar düzenini sağlaması toplumsal yaşamda neyi güvence altına alır?",
+            "options": [
+              "Toplumsal düzeni ve vatandaş haklarını",
+              "Sadece özel şirket kârını",
+              "Kuralların esnetilmesini",
+              "Bireysel ayrıcalıkları"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "4. Tema: İletişim ve Sosyal İlişkiler",
+            "relation": "Kamu kurumlarıyla iletişimde resmî dil ve dilekçe yazma bilinci gözlemlenir.",
+            "badgeName": "Resmî İletişim Rozeti",
+            "question": "Bir vatandaşın mahallesindeki parkın onarılması için belediyeye sunduğu resmî istek yazısına ne ad verilir?",
+            "options": ["Mektup", "Dilekçe", "Günlük", "Masal"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "3. Ünite: Ahlaki Davranışlar",
+            "relation": "Kent yaşamında kul hakkını gözetme ve kamu malını koruma bilinci tartışılır.",
+            "badgeName": "Adalet ve Kul Hakkı Rozeti",
+            "question": "Parktaki banklara veya kamu binalarına zarar vermekten kaçınmak hangi ahlaki sorumluluğun gereğidir?",
+            "options": [
+              "Kul hakkını ve kamu malını gözetmek",
+              "Sadece kendini düşünmek",
+              "Kuralları önemsememek",
+              "Sorumluluktan kaçmak"
+            ],
+            "correctIndex": 0
+          }
+        ]
       },
       {
-        "id": "ayas-pasa-camii-saray",
+        "id": "asyaport-limani",
         "city": "Tekirdağ",
-        "district": "Saray",
-        "name": "Ayaspaşa Camii",
-        "latitude": 41.4418,
-        "longitude": 27.9219,
-        "grade": 6,
-        "lesson": "Din Kültürü ve Ahlak Bilgisi / Matematik",
-        "description": "16. yüzyıl Osmanlı mimarisini yansıtan tarihi yapıda taş ve ahşap işçiliği, geometrik simetri ve vakıf kültürü incelenir."
+        "district": "Süleymanpaşa",
+        "name": "Asyaport Liman A.Ş.",
+        "address": "Barbaros Mah.",
+        "hours": "24 saat operasyonel olarak açık",
+        "latitude": 40.9036,
+        "longitude": 27.4564,
+        "grades": [6],
+        "description": "Barbaros'ta konumlanan; kuvvet-hareket, kaldırma sistemleri, genleşme ve sürdürülebilir lojistik konularıyla eşleşen dev konteyner limanıdır.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "2. Ünite • FB.6.2.1.2 (Kuvvet ve Hareket)",
+            "relation": "Dev vinçlerin konteynerleri kaldırırken uyguladığı zıt yönlü ve dengelenmiş kuvvetler yerinde gözlemlenir.",
+            "badgeName": "Kuvvet ve Hareket Mühendisi Rozeti",
+            "question": "Limandaki bir vinç konteyneri yukarı doğru 5000 N kuvvetle çekerken yerçekimi aşağı doğru 5000 N etki ediyorsa konteynerin durumu için ne söylenir?",
+            "options": [
+              "Dengelenmemiş kuvvet etkisindedir",
+              "Hızlanarak yükselir",
+              "Dengelenmiş kuvvet etkisindedir",
+              "Bileşke kuvvet 10000 N olur"
+            ],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Matematik",
+            "tag": "1. Tema: Sayılar ve Nicelikler (1)",
+            "relation": "Düzenli aralıklarla limana yanaşan gemilerin aynı güne denk gelme zamanları (ortak kat) hesaplanır.",
+            "badgeName": "Ortak Kat Kaptanı Rozeti",
+            "question": "Limana A gemisi her 6 günde bir, B gemisi her 8 günde bir yanaşıyor. İki gemi bugün birlikte yanaştığına göre en erken kaç gün sonra tekrar aynı gün limanda olurlar?",
+            "options": ["14", "24", "36", "48"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "5. Öğrenme Alanı: Hayatımızdaki Ekonomi",
+            "relation": "Uluslararası deniz ticareti, ithalat-ihracat süreçleri ve bu sektörde gelişen modern meslekler gözlemlenir.",
+            "badgeName": "Ekonomi ve Lojistik Rozeti",
+            "question": "Tekirdağ'da büyük bir uluslararası konteyner limanının açılması bölgede öncelikle hangi meslek alanlarına talebi artırmıştır?",
+            "options": [
+              "Lojistik, gümrük ve deniz taşımacılığı",
+              "Madencilik",
+              "Ormancılık",
+              "Yayla hayvancılığı"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "5. Tema: Bilim ve Teknoloji",
+            "relation": "Denizcilik ve lojistik terimleri (terim anlam) ile bilgilendirme levhaları incelenir.",
+            "badgeName": "Terim Avcısı Rozeti",
+            "question": "'Gemi rıhtıma yanaşınca konteynerler vinçle indirildi.' cümlesinde denizcilik alanına özgü 'rıhtım' sözcüğü hangi anlamda kullanılmıştır?",
+            "options": ["Mecaz anlam", "Terim anlam", "Yan anlam", "Zıt anlam"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 8: Life in the Universe & Future",
+            "relation": "Yeşil enerji ve geleceğin lojistik teknolojileri hakkında 'will / won't' ile tahmin cümleleri kurulur.",
+            "badgeName": "Future Tech Badge",
+            "question": "Which sentence makes a prediction about the future of Asyaport?",
+            "options": [
+              "In the future, ships will use clean energy.",
+              "Ships used clean energy yesterday.",
+              "Ships are eating lunch now.",
+              "Ships won't floating."
+            ],
+            "correctIndex": 0
+          }
+        ]
       },
       {
-        "id": "gazi-suleyman-pasa-camii",
+        "id": "asyaport-yonetim-binasi",
         "city": "Tekirdağ",
-        "district": "Malkara",
-        "name": "Gazi Süleyman Paşa Camii",
-        "latitude": 40.8901,
-        "longitude": 26.9015,
-        "grade": 7,
-        "lesson": "Sosyal Bilgiler / Din Kültürü ve Ahlak Bilgisi",
-        "description": "Rumeli'nin fethi sürecinde inşa edilen erken dönem Osmanlı eserinde bölgenin Türkleşme tarihi, şehirleşme dokusu ve vakıf geleneği incelenir."
+        "district": "Süleymanpaşa",
+        "name": "Asyaport Yönetim Binası",
+        "address": "Barbaros Mah., Bülent Ecevit Cad.",
+        "hours": "Hafta içi 08:00–17:30, Cumartesi 08:00–12:00; Pazar kapalı",
+        "latitude": 40.9052,
+        "longitude": 27.4581,
+        "grades": [6],
+        "description": "Liman operasyonlarının idari merkezidir ve Barbaros sahil hattında yer alır.",
+        "tasks": [
+          {
+            "subject": "Matematik",
+            "tag": "5. Tema: Geometrik Şekiller",
+            "relation": "Modern yönetim binasının cephe tasarımındaki paralel hatlar ve kesen doğruların oluşturduğu açılar incelenir.",
+            "badgeName": "Paralel Hatlar Rozeti",
+            "question": "Modern binanın cam cephesindeki paralel iki direği kesen çapraz destek çubuğu, iç ters açılar oluşturuyor. Bu açılardan biri 72° ise diğer iç ters açı kaç derecedir?",
+            "options": ["18°", "72°", "108°", "144°"],
+            "correctIndex": 1
+          }
+        ]
       },
       {
-        "id": "guzelce-hasan-bey-camii",
+        "id": "kartaltepe-tabiat-parki",
         "city": "Tekirdağ",
-        "district": "Hayrabolu",
-        "name": "Güzelce Hasan Bey Camii",
-        "latitude": 41.2134,
-        "longitude": 27.1068,
-        "grade": 7,
-        "lesson": "Din Kültürü ve Ahlak Bilgisi / Matematik",
-        "description": "15. yüzyıldan günümüze ulaşan tarihi külliye yapısında erken Osmanlı mimari estetiği, kemer geometrisi ve toplumsal dayanışma kültürü incelenir."
+        "district": "Süleymanpaşa",
+        "name": "Kartaltepe Tabiat Parkı",
+        "address": "Yeniköy, Mürefte-Barbaros Yolu",
+        "hours": "Her gün 08:00–00:00",
+        "latitude": 40.8655,
+        "longitude": 27.3912,
+        "grades": [6],
+        "description": "Orman ekosistemi ve biyoçeşitlilik gözlemi için uygun olan, Süleymanpaşa–Mürefte hattındaki tabiat parkıdır.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "1. Ünite • FB.6.1.2.1 (Güneş Sistemi ve Tutulmalar)",
+            "relation": "Işık kirliliğinden uzak karanlık gökyüzü alanında Ay ve tutulma olaylarının gözlem koşulları incelenir.",
+            "badgeName": "Karanlık Gökyüzü Kaşifi Rozeti",
+            "question": "Işık kirliliğinden uzak bu tabiat parklarında gece gökyüzüne bakan bir öğrenci, Dünya'nın gölgesinin Ay üzerine düşmesiyle oluşan hangi olayı gözlemleyebilir?",
+            "options": [
+              "Güneş tutulması",
+              "Ay tutulması",
+              "Gece-gündüz oluşumu",
+              "Mevsim geçişi"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Matematik",
+            "tag": "6. Tema: Geometrik Nicelikler",
+            "relation": "Geniş orman alanlarının yüzölçümü üzerinden arazi ölçme birimleri (dekar, hektar, m²) gerçek alan büyüklükleriyle kavranır.",
+            "badgeName": "Arazi Ölçüm Uzmanı Rozeti",
+            "question": "Bir tabiat parkının 3 hektarlık yürüyüş bölgesi kaç metrekareye (m²) eşittir? (1 hektar = 10.000 m²)",
+            "options": ["300 m²", "3.000 m²", "30.000 m²", "300.000 m²"],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "2. Öğrenme Alanı: Evimiz Dünya",
+            "relation": "Marmara ve Karadeniz kıyı hatları üzerinden Tekirdağ'ın göreceli konumu ve iklim çeşitliliği gözlemlenir.",
+            "badgeName": "Coğrafya Kaşifi Rozeti",
+            "question": "Tekirdağ'ın hem Marmara Denizi'ne hem Karadeniz'e kıyısı olması ilin hangi coğrafi özelliğiyle açıklanır?",
+            "options": [
+              "Mutlak konumu",
+              "Göreceli (özel) konumu",
+              "Nüfus yoğunluğu",
+              "Sanayi üretimi"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 7: Life in Nature & Global Problems",
+            "relation": "Doğayı koruma kuralları 'We should / We shouldn't' kalıplarıyla İngilizce olarak pekiştirilir.",
+            "badgeName": "Eco-Hero Badge",
+            "question": "Choose the correct rule to protect Kartaltepe Nature Park:",
+            "options": [
+              "We should drop litter on the grass.",
+              "We shouldn't protect trees.",
+              "We should keep the forest clean.",
+              "We should cut down trees."
+            ],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "3. Ünite: Ahlaki Davranışlar",
+            "relation": "Çevreyi temiz tutma, ağaçlara ve canlılara merhamet gösterme sorumluluğu doğa içinde deneyimlenir.",
+            "badgeName": "Merhamet ve Çevre Rozeti",
+            "question": "Tabiat parklarında ağaçlara ve hayvanlara zarar vermemek, suyu ve çevreyi korumak İslam ahlakında hangi kavramla doğrudan ilişkilidir?",
+            "options": [
+              "Merhamet ve emanete saygı",
+              "Gösteriş",
+              "Savurganlık",
+              "İlgisizlik"
+            ],
+            "correctIndex": 0
+          }
+        ]
       },
       {
-        "id": "hayrabolu-aycicegi-havzasi",
+        "id": "corlu-balmumu-muzesi",
         "city": "Tekirdağ",
-        "district": "Hayrabolu",
-        "name": "Hayrabolu Ayçiçeği Tarım Havzası",
-        "latitude": 41.2245,
-        "longitude": 27.1180,
-        "grade": 5,
-        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
-        "description": "Trakya tarımının simgesi olan ayçiçeği üretim alanlarında bitkilerin büyüme koşulları, iklim-tarım ilişkisi ve bölgesel tarım ekonomisi incelenir."
+        "district": "Çorlu",
+        "name": "Çorlu Belediyesi Balmumu Heykeller Müzesi",
+        "address": "Cemaliye Mah., Salih Omurtak Cad.",
+        "hours": "Pazartesi kapalı; Salı–Pazar 10:00–17:00",
+        "latitude": 41.1578,
+        "longitude": 27.8035,
+        "grades": [6],
+        "description": "Çorlu merkezde yer alan ve tarihi/kültürel figürlerin balmumu heykellerini barındıran tematik bir müzedir.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "5. Ünite • FB.6.5.2.1 (Maddenin Ayırt Edici Özellikleri)",
+            "relation": "Balmumu heykellerin şekillendirilmesi üzerinden maddelerin erime ve donma noktaları günlük hayat örneği olarak incelenir.",
+            "badgeName": "Maddenin Hâlleri Rozeti",
+            "question": "Katı hâldeki balmumunun ısıtıldığında sıvı hâle geçtiği sabit sıcaklığa ne ad verilir?",
+            "options": ["Kaynama noktası", "Yoğuşma noktası", "Erime noktası", "Genleşme noktası"],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "4. Öğrenme Alanı: Yaşayan Demokrasimiz",
+            "relation": "Cumhuriyet tarihinin önemli figürlerinin balmumu heykelleri üzerinden millî egemenlik bilinci tartışılır.",
+            "badgeName": "Millî Egemenlik Rozeti",
+            "question": "Cumhuriyetimizin kurucusu ve öncü şahsiyetlerin hatıralarının yaşatıldığı bu mekanlar hangi yönetim bilincini pekiştirir?",
+            "options": [
+              "Demokratik ve cumhuriyetçi yönetim bilincini",
+              "Monarşik yönetimi",
+              "Oligarşik yapıyı",
+              "Sadece yerel ticareti"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "6. Tema: Lider Ruhlar",
+            "relation": "Öncü şahsiyetlerin karakter özellikleri üzerine ikna edici konuşma ve değer analizi yapılır.",
+            "badgeName": "Liderlik ve Hitabet Rozeti",
+            "question": "Bir liderin topluma katkılarını örnekler vererek dinleyicilere benimsetmeye çalışan konuşma türüne ne ad verilir?",
+            "options": [
+              "İkna edici konuşma",
+              "Hazırlıksız sohbet",
+              "Tekerleme",
+              "Bilmece"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "4. Ünite: Peygamberliğinden Önce Hz. Muhammed",
+            "relation": "Dürüstlük, sözünde durma ve güzel ahlakın bir insanı toplumda nasıl örnek kıldığı değerlendirilir.",
+            "badgeName": "Örnek Ahlak Rozeti",
+            "question": "Bir insanın toplumda örnek alınmasını sağlayan en temel davranış aşağıdakilerden hangisidir?",
+            "options": [
+              "Sözünde durmak ve dürüst olmak",
+              "Sadece zengin olmak",
+              "Başkalarını küçümsemek",
+              "Sözünden dönmek"
+            ],
+            "correctIndex": 0
+          }
+        ]
       },
       {
-        "id": "cerkezkoy-osb",
+        "id": "corlu-ataturk-evi",
+        "city": "Tekirdağ",
+        "district": "Çorlu",
+        "name": "Çorlu Atatürk Evi",
+        "address": "Kazımiye Mah., Salih Omurtak Cad.",
+        "hours": "Pazartesi kapalı; Salı–Pazar 10:00–17:00",
+        "latitude": 41.1552,
+        "longitude": 27.8124,
+        "grades": [6],
+        "description": "Mustafa Kemal Atatürk'ün hatırasına düzenlenmiş, Çorlu'nun önemli kültür duraklarından biridir.",
+        "tasks": [
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "3. Öğrenme Alanı: Ortak Mirasımız",
+            "relation": "Cumhuriyet döneminin yakın tarihî mirası ve Mustafa Kemal Atatürk'ün bölgeye ziyaretleri incelenir.",
+            "badgeName": "Cumhuriyet Mirası Rozeti",
+            "question": "Cumhuriyet dönemine ait Atatürk Evlerinin müze olarak yaşatılması genç kuşaklara öncelikle ne kazandırır?",
+            "options": [
+              "Tarihî süreklilik ve Cumhuriyet bilinci",
+              "Yalnızca mimari maliyet bilgisi",
+              "Sadece tarım teknikleri",
+              "Yabancı dil becerisi"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "2. Tema: Bağımsızlık Yolu",
+            "relation": "Sergilenen belge ve eşyalar üzerinden anı ve biyografi türlerinin özellikleri kavranır.",
+            "badgeName": "Metin Türleri Uzmanı Rozeti",
+            "question": "Mustafa Kemal Atatürk'ün hayatını ve yaptığı çalışmaları başka bir yazarın nesnel biçimde anlattığı metin türü hangisidir?",
+            "options": ["Masal", "Biyografi", "Fabl", "Bilmece"],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "tarihi-corlu-evi",
+        "city": "Tekirdağ",
+        "district": "Çorlu",
+        "name": "Tarihi Çorlu Evi (Doğanca Muhacir Evi)",
+        "address": "Cemaliye Mah., Hastane Çeşme Sokak",
+        "hours": "Her gün 10:00–16:00",
+        "latitude": 41.1596,
+        "longitude": 27.8005,
+        "grades": [6],
+        "description": "Yöresel yaşam kültürünü yansıtan ve Doğanca Muhacir Evi olarak da bilinen tarihi konaktır.",
+        "tasks": [
+          {
+            "subject": "Türkçe",
+            "tag": "1. Tema: Dilimizin Zenginliği",
+            "relation": "Geleneksel yaşam eşyaları üzerinden yöresel kelimeler, deyimler ve atasözleri derlenir.",
+            "badgeName": "Söz Varlığı Kaşifi Rozeti",
+            "question": "'Eski çarşıda esnafın eli açık, gönlü zengindir.' cümlesindeki 'eli açık' deyimi hangi anlamda kullanılmıştır?",
+            "options": ["Cimri", "Cömert", "Aceleci", "Dalgın"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "2. Ünite: Ramazan ve Oruç",
+            "relation": "Tarihi evlerin yaşam alanları ve mutfak kültürü üzerinden ailece kurulan iftar ve sahur sofraları incelenir.",
+            "badgeName": "Misafirperverlik Rozeti",
+            "question": "Geleneksel ev kültürümüzde misafirlere ikramda bulunmak ve komşularla sofrayı paylaşmak hangi değerle ilişkilidir?",
+            "options": ["Yardımlaşma ve misafirperverlik", "Bireysellik", "İsraf", "Savurganlık"],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "corlu-eski-belediye",
+        "city": "Tekirdağ",
+        "district": "Çorlu",
+        "name": "Çorlu Eski Belediye Binası",
+        "address": "Cemaliye Mah.",
+        "hours": "Dışarıdan ziyaret edilebilir",
+        "latitude": 41.1588,
+        "longitude": 27.8021,
+        "grades": [6],
+        "description": "Çorlu'nun tarihi kent dokusunu yansıtan eski kamu yapılarından biridir.",
+        "tasks": [
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "4. Ünite: Peygamberliğinden Önce Hz. Muhammed",
+            "relation": "Toplumsal anlaşmazlıkların adaletle çözümü ve haksızlığa uğrayanların hakkını savunma bilinci (Hilfü'l-Fudul) değerlendirilir.",
+            "badgeName": "Erdem ve Uzlaşı Rozeti",
+            "question": "Hz. Muhammed'in (s.a.v.) gençliğinde haksızlığa uğrayanların hakkını savunmak için katıldığı erdemliler topluluğunun adı nedir?",
+            "options": ["Hilfü'l-Fudul", "Suffe", "Ensar", "Muhacir"],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "corlu-hizmet-binasi",
+        "city": "Tekirdağ",
+        "district": "Çorlu",
+        "name": "Tekirdağ Büyükşehir Belediyesi Çorlu Hizmet Binası",
+        "address": "Hürriyet Mah., 7. Cadde (Marmaracık)",
+        "hours": "Hafta içi 08:00–17:00; hafta sonu kapalı",
+        "latitude": 41.1485,
+        "longitude": 27.7654,
+        "grades": [6],
+        "description": "Çorlu Marmaracık bölgesinde belediye hizmetlerinin yürütüldüğü modern kamu hizmet binasıdır.",
+        "tasks": [
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "4. Öğrenme Alanı: Yaşayan Demokrasimiz",
+            "relation": "Yerel yönetimlerin halka sunduğu kamu hizmetleri ve vatandaşlık sorumlulukları gözlemlenir.",
+            "badgeName": "Kamu Hizmeti Kaşifi Rozeti",
+            "question": "Yerel yönetimlerin (belediyelerin) temel görevleri arasında aşağıdakilerden hangisi yer alır?",
+            "options": [
+              "Ulaşım, temizlik, park ve altyapı hizmetlerini yürütmek",
+              "Ülke genelinde dış politika belirlemek",
+              "Merkez bankası para politikasını yönetmek",
+              "Uluslararası antlaşmalar imzalamak"
+            ],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "corlu-ters-ev",
+        "city": "Tekirdağ",
+        "district": "Çorlu",
+        "name": "Çorlu Belediyesi Ters Ev",
+        "address": "Önerler Mah., Kültegin Sokak",
+        "hours": "Pazartesi kapalı; Salı, Perşembe–Pazar 10:00–17:00, Çarşamba 10:00–17:30",
+        "latitude": 41.1328,
+        "longitude": 27.8685,
+        "grades": [6],
+        "description": "Tüm eşyaların tavana ters yerleştirildiği, öğrencilerin kuvvet-denge ve açı ilişkilerini sorgulayabileceği tematik mimari yapıdır.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "2. Ünite • FB.6.2.1.2 (Kuvvet ve Denge)",
+            "relation": "Yerçekimi kuvvetine rağmen tavana sabitlenmiş eşyaların dengelenmiş kuvvet etkisinde kalması sorgulanır.",
+            "badgeName": "Denge Ustası Rozeti",
+            "question": "Ters Ev'de tavana sabitlenmiş bir koltuğun yerçekimine rağmen aşağı düşmemesinin bilimsel nedeni nedir?",
+            "options": [
+              "Ortamda yerçekimi olmaması",
+              "Koltuğun kütlesinin sıfır olması",
+              "Tavana etki eden kuvvet ile yerçekiminin birbirini dengelemesi",
+              "Hava direncinin koltuğu itmesi"
+            ],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Matematik",
+            "tag": "5. Tema: Geometrik Şekiller",
+            "relation": "Tavana yerleştirilmiş eşyalarda dik açılar, paralel yüzeyler ve ters açı ilişkileri incelenir.",
+            "badgeName": "Ters Açı Dedektifi Rozeti",
+            "question": "Ters Ev'de kesişen iki dekoratif çıtanın oluşturduğu ters açılardan biri 48° olarak ölçülüyor. Bu açının ters açısı kaç derecedir?",
+            "options": ["42°", "48°", "132°", "90°"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "5. Öğrenme Alanı: Hayatımızdaki Ekonomi",
+            "relation": "Tematik yapıların kent turizmine ve hizmet sektörüne sağladığı ekonomik katkılar değerlendirilir.",
+            "badgeName": "Turizm Ekonomisi Rozeti",
+            "question": "Tematik mekanlar ve tabiat parklarını ziyaret eden turistlerin artması şehirde en çok hangi sektörü canlandırır?",
+            "options": [
+              "Madencilik",
+              "Hizmet ve turizm sektörü",
+              "Ağır metal sanayi",
+              "Kerestecilik"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "3. Tema: Farklı Dünyalar",
+            "relation": "Alışılmışın dışındaki bir mekân gözlemlenerek zıt anlamlı sözcükler ve betimleme etkinlikleri yapılır.",
+            "badgeName": "Yaratıcı Kalem Rozeti",
+            "question": "'Ters Ev'de yukarıdaki eşyalar aşağıdaymış gibi görünüyor.' cümlesinde hangi zıt anlamlı sözcük çifti bir arada kullanılmıştır?",
+            "options": ["Ev – eşya", "Yukarı – aşağı", "Ters – gibi", "Görünüyor – eşyalar"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 4: Family Life and Home",
+            "relation": "Mobilya isimleri ve yer edatları (on, under, next to) eğlenceli bir gözlem görevine dönüştürülür.",
+            "badgeName": "Prepositions Master Badge",
+            "question": "In the Upside Down House, the sofa is _______ the ceiling!",
+            "options": ["under", "on", "between", "behind"],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "cerkezkoy-kultur-merkezi",
         "city": "Tekirdağ",
         "district": "Çerkezköy",
-        "name": "Çerkezköy Organize Sanayi Bölgesi (ÇOSB)",
-        "latitude": 41.3045,
-        "longitude": 27.9732,
-        "grade": 8,
-        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
-        "description": "Türkiye'nin önde gelen sanayi üretim merkezlerinden birinde geri dönüşüm sistemleri, enerji verimliliği ve sürdürülebilir kalkınma süreçleri incelenir."
+        "name": "Çerkezköy Atatürk Kültür Merkezi",
+        "address": "İstasyon Mah., İstasyon Cad.",
+        "hours": "Hafta içi açık; hafta sonu etkinlik takvimine göre",
+        "latitude": 41.2815,
+        "longitude": 27.9962,
+        "grades": [6],
+        "description": "Çerkezköy ilçesinde tiyatro, konser ve sanat etkinliklerine ev sahipliği yapan modern kültür merkezidir.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "6. Ünite • FB.6.6.1.2 (Elektriğin İletimi)",
+            "relation": "Sahne aydınlatma sistemlerinde elektrik güvenliği için kullanılan yalıtkan malzemeler ve direnç kontrolü incelenir.",
+            "badgeName": "Elektrik Güvenliği Rozeti",
+            "question": "Sahne kablolarının dış yüzeyinin kauçuk veya plastik ile kaplanmasının temel nedeni nedir?",
+            "options": [
+              "Yalıtkan malzeme kullanarak elektrik çarpmasını önlemek",
+              "Elektriğin daha hızlı akmasını sağlamak",
+              "Kabloların ağırlığını artırmak",
+              "Ampulün rengini değiştirmek"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "4. Tema: İletişim ve Sosyal İlişkiler",
+            "relation": "Tiyatro metinlerinde karşılıklı konuşma (diyalog) kuralları ve konuşma çizgisinin işlevi kavranır.",
+            "badgeName": "Diyalog ve Sahne Rozeti",
+            "question": "Bir tiyatro metninde oyuncuların karşılıklı konuşmalarını göstermek için satır başında hangi noktalama işareti kullanılır?",
+            "options": [
+              "Uzun çizgi (konuşma çizgisi)",
+              "Eğik çizgi",
+              "Noktalı virgül",
+              "Kesme işareti"
+            ],
+            "correctIndex": 0
+          }
+        ]
       },
       {
         "id": "kazak-golu",
         "city": "Tekirdağ",
         "district": "Kapaklı",
         "name": "Kazak Gölü Mesire Alanı",
+        "address": "Vatan Mah., Kazak Gölü",
+        "hours": "Her gün 00:00–23:59",
         "latitude": 41.3364,
         "longitude": 27.9895,
-        "grade": 5,
-        "lesson": "Fen Bilimleri",
-        "description": "Doğal göl ve orman dokusunun birleştiği sulak alan ekosisteminde biyoçeşitlilik, besin zinciri ve canlıların doğal yaşam alanları gözlemlenir."
+        "grades": [6],
+        "description": "Kapaklı ilçesinde bulunan, göl ekosistemi, biyoçeşitlilik ve yürüyüş parkurlarıyla öne çıkan doğal rekreasyon alanıdır.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "5. Ünite • FB.6.5.3.3 (Yoğunluk ve Yaşam)",
+            "relation": "Soğuk kış günlerinde göl yüzeyi donduğunda buzun suyun üstünde kalmasının göldeki canlı yaşamı için önemi incelenir.",
+            "badgeName": "Buz ve Yaşam Rozeti",
+            "question": "Kışın göl yüzeyi donduğunda buzun suyun üstünde yüzerek alttaki canlıları korumasının nedeni nedir?",
+            "options": [
+              "Buzun yoğunluğunun sıvı sudan küçük olması",
+              "Buzun yoğunluğunun sudan büyük olması",
+              "Buzun sıcaklığının daha yüksek olması",
+              "Suyun tamamen donması"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "2. Öğrenme Alanı: Evimiz Dünya",
+            "relation": "Su kaynaklarının çevresindeki yerleşim düzenine ve insanların doğayla kurduğu beşerî ilişkilere etkisi incelenir.",
+            "badgeName": "Doğal Çevre Gözlemcisi Rozeti",
+            "question": "İnsanların tarih boyunca göl ve su kaynaklarının çevresinde yerleşim ve dinlenme alanları kurması hangi etkileşime örnektir?",
+            "options": [
+              "Doğal çevrenin beşerî yaşamı etkilemesi",
+              "İklimin tamamen insan eliyle değişmesi",
+              "Su kaynaklarının yerleşimi engellemesi",
+              "Tarımın su olmadan yapılması"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "3. Tema: Farklı Dünyalar",
+            "relation": "Göl manzarası gözlemlenerek benzetme ve kişileştirme gibi söz sanatlarını içeren doğa betimlemeleri yazılır.",
+            "badgeName": "Doğa Betimleme Rozeti",
+            "question": "'Gölün durgun suları dev bir ayna gibi gökyüzünü yansıtıyordu.' cümlesinde hangi söz sanatı kullanılmıştır?",
+            "options": ["Benzetme", "Konuşturma", "Tezat", "Abartma"],
+            "correctIndex": 0
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 3: Personal Life and Well-Being",
+            "relation": "Açık hava dinlenme alanlarında boş zaman aktiviteleri ve duygular İngilizce ifade edilir.",
+            "badgeName": "Healthy Lifestyle Badge",
+            "question": "At the lake park, Ali walks in the fresh air and rides his bike. How does he feel?",
+            "options": ["Angry and tired", "Happy and relaxed", "Scared and sad", "Bored and cold"],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "camlikoy-tabiat-parki",
+        "city": "Tekirdağ",
+        "district": "Saray",
+        "name": "Çamlıkoy Tabiat Parkı",
+        "address": "Bahçeköy",
+        "hours": "24 saat açık",
+        "latitude": 41.5842,
+        "longitude": 28.1485,
+        "grades": [6],
+        "description": "Saray ilçesinde Karadeniz kıyısındaki orman ve kıyı ekosistemini bir araya getiren önemli bir doğa alanıdır.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "3. Ünite • FB.6.3.1.2 (Canlılarda Sistemler)",
+            "relation": "Orman ekosisteminde çiçekli ve çiçeksiz bitkiler ile tohumun çimlenmesi için gerekli doğal ortam koşulları gözlemlenir.",
+            "badgeName": "Tohum ve Ekosistem Kaşifi Rozeti",
+            "question": "Orman zeminindeki bir bitki tohumunun çimlenebilmesi için aşağıdaki faktörlerden hangisi zorunlu değildir?",
+            "options": ["Su", "Uygun sıcaklık", "Oksijen", "Güneş ışığı"],
+            "correctIndex": 3
+          },
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "7. Ünite • FB.6.7.1.2 (Biyoçeşitlilik)",
+            "relation": "Orman ve kıyı ekosistemlerindeki biyoçeşitliliği tehdit eden insan faaliyetleri ve çözüm önerileri incelenir.",
+            "badgeName": "Biyoçeşitlilik Koruyucusu Rozeti",
+            "question": "Mesire alanları ve tabiat parklarında biyoçeşitliliği korumak için aşağıdaki davranışlardan hangisi en doğrudur?",
+            "options": [
+              "Çöpleri doğada bırakmak",
+              "Yabani bitkileri koparmak",
+              "Atıkları geri dönüşüm kutularına atmak",
+              "Göl kenarında ateş yakmak"
+            ],
+            "correctIndex": 2
+          }
+        ]
+      },
+      {
+        "id": "musellim-goleti",
+        "city": "Tekirdağ",
+        "district": "Muratlı",
+        "name": "Müsellim Göleti Mesire Alanı",
+        "address": "Kepenekli",
+        "hours": "Gün boyu ziyaret edilebilir",
+        "latitude": 41.2356,
+        "longitude": 27.4312,
+        "grades": [6],
+        "description": "Muratlı Kepenekli'de yer alan ve su ekosistemi gözlemi için değerlendirilebilecek doğal gölet çevresi alanıdır.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "3. Ünite • FB.6.3.1.4 (Canlılarda Çoğalma)",
+            "relation": "Göl ve su ekosistemlerinde yaşayan balık ve kurbağa gibi hayvanların üreme, büyüme ve gelişme süreçleri gözlemlenir.",
+            "badgeName": "Su Canlıları Gözlemcisi Rozeti",
+            "question": "Göl ekosisteminde gözlemlenen kurbağa ve balık gibi hayvanların çoğalma şekli aşağıdakilerden hangisidir?",
+            "options": [
+              "Doğurarak çoğalma",
+              "Yumurta ile çoğalma",
+              "Bölünerek üreme",
+              "Tomurcuklanma ile üreme"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Matematik",
+            "tag": "7. Tema: Olasılık (Veriden Olasılığa)",
+            "relation": "Farklı mevsimlerde belirli hava olaylarının gözlemlenme olasılığı (kesin, olası, imkânsız olaylar) ilişkilendirilir.",
+            "badgeName": "Doğa Olasılık Gözlemcisi Rozeti",
+            "question": "Temmuz ayında sıcak bir günde Müsellim Göleti çevresinde kar yağması ve gölün donması olasılık spektrumunda hangi olay türüne en yakındır?",
+            "options": [
+              "Kesin olay",
+              "Eş olasılıklı olay",
+              "İmkânsıza çok yakın olay",
+              "%100 gerçekleşen olay"
+            ],
+            "correctIndex": 2
+          }
+        ]
+      },
+      {
+        "id": "muratli-cesme-mesire",
+        "city": "Tekirdağ",
+        "district": "Muratlı",
+        "name": "Muratlı Çeşme Mesire Alanı",
+        "address": "İnanlı, Hasan Çelikkol Cad.",
+        "hours": "Gün boyu ziyaret edilebilir",
+        "latitude": 41.1812,
+        "longitude": 27.5085,
+        "grades": [6],
+        "description": "Muratlı İnanlı bölgesinde yer alan açık hava dinlenme ve doğa gözlem alanıdır.",
+        "tasks": [
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 7: Life in Nature & Global Problems",
+            "relation": "Su kaynaklarının korunması (save water) ve geri dönüşüm kuralları İngilizce cümlelerle pekiştirilir.",
+            "badgeName": "Water Saver Badge",
+            "question": "To protect lakes and ponds, what should we do every day?",
+            "options": [
+              "Waste water",
+              "Save water and recycle",
+              "Pollute the lake",
+              "Throw plastic bottles"
+            ],
+            "correctIndex": 1
+          }
+        ]
       },
       {
         "id": "muratli-ataturk-evi",
         "city": "Tekirdağ",
         "district": "Muratlı",
-        "name": "Muratlı Atatürk Evi (Göçmen Evi)",
+        "name": "Atatürk Evi (Muratlı)",
+        "address": "İstiklal - Kurtpınar OSB Bölgesi",
+        "hours": "Ziyaret saatleri yerel yönetime göre değişir",
         "latitude": 41.1738,
         "longitude": 27.4962,
-        "grade": 8,
-        "lesson": "T.C. İnkılap Tarihi ve Atatürkçülük",
-        "description": "Cumhuriyet'in ilk yıllarındaki iskân politikaları, mübadele süreci ve Gazi Mustafa Kemal Atatürk'ün 1936 Trakya gezisi yerinde incelenir."
+        "grades": [6],
+        "description": "Muratlı ilçesinde yer alan ve Cumhuriyet tarihi ile Atatürk'ün Trakya gezileri açısından önem taşıyan ziyaret noktasıdır.",
+        "tasks": [
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "3. Öğrenme Alanı: Ortak Mirasımız",
+            "relation": "Cumhuriyet döneminin yakın tarihî mirası ve Mustafa Kemal Atatürk'ün bölgeye ziyaretlerinin toplumsal hafızadaki yeri incelenir.",
+            "badgeName": "Tarihî Süreklilik Rozeti",
+            "question": "Atatürk'ün 1936 yılında Muratlı'yı ziyaret ederek göçmen vatandaşlarla bir araya gelmesi hangi anlayışın göstergesidir?",
+            "options": [
+              "Halkla iç içe olma ve vatandaşların sorunlarıyla yakından ilgilenme",
+              "Sadece dış ticaret anlaşmaları yapma",
+              "Şehirler arası ulaşımı kısıtlama",
+              "Yerel kültürü değiştirme"
+            ],
+            "correctIndex": 0
+          }
+        ]
       },
       {
-        "id": "ergene-havzasi",
+        "id": "perinthos-antik-kenti",
         "city": "Tekirdağ",
-        "district": "Ergene",
-        "name": "Ergene Havzası ve Akarsu Coğrafyası",
-        "latitude": 41.2115,
-        "longitude": 27.7684,
-        "grade": 6,
-        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
-        "description": "Trakya'nın en büyük su toplama havzasında su döngüsü, akarsu coğrafyası, tarımsal sulama ve su kaynaklarının korunması bilinci incelenir."
+        "district": "Marmaraereğlisi",
+        "name": "Perinthos Antik Kenti",
+        "address": "Mustafa Kemal Paşa Mah.",
+        "hours": "Açık hava ören yeri olarak ziyaret edilebilir",
+        "latitude": 40.9712,
+        "longitude": 27.9554,
+        "grades": [6],
+        "description": "Marmaraereğlisi ilçesinde yer alan ve bölgenin en önemli arkeolojik ören yerlerinden biri olan antik liman yerleşimidir.",
+        "tasks": [
+          {
+            "subject": "Matematik",
+            "tag": "6. Tema: Geometrik Nicelikler",
+            "relation": "Antik kazı alanındaki üçgen ve çokgen biçimli koruma bölgeleri üzerinden alan hesaplamaları kurgulanır.",
+            "badgeName": "Antik Alan Hesaplayıcı Rozeti",
+            "question": "Antik kazı alanında tabanı 12 m, bu tabana ait yüksekliği 8 m olan üçgen biçimindeki bir koruma alanının yüzölçümü kaç m²'dir?",
+            "options": ["40 m²", "48 m²", "64 m²", "96 m²"],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "3. Öğrenme Alanı: Ortak Mirasımız",
+            "relation": "Antik yerleşim kalıntıları incelenerek insanlığın ortak mirası kavramı ve arkeolojik koruma sorumluluğu somutlaştırılır.",
+            "badgeName": "Ortak Miras Koruyucusu Rozeti",
+            "question": "Antik dönem kalıntılarının korunarak müzelerde sergilenmesi hangi sorumluluğumuzun gereğidir?",
+            "options": [
+              "İnsanlığın ortak mirasına sahip çıkmak",
+              "Eski yapıları yenileriyle değiştirmek",
+              "Eserleri özel koleksiyonlarda saklamak",
+              "Kazı alanlarını tarıma açmak"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "3. Tema: Farklı Dünyalar",
+            "relation": "Antik döneme ait kalıntılar gözlemlenerek sıfatlar (ön adlar) kullanılarak betimleyici paragraflar yazılır.",
+            "badgeName": "Betimleme Ustası Rozeti",
+            "question": "'Antik kentteki yüksek mermer sütunlar güneşin altında parlıyordu.' cümlesinde hangi sözcükler sıfat (ön ad) görevindedir?",
+            "options": [
+              "Parlıyordu – altında",
+              "Antik – yüksek – mermer",
+              "Güneşin – sütunlar",
+              "Kentteki – parlıyordu"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 6: Life in the World & Culture",
+            "relation": "Antik kent kalıntıları ve arkeoloji temalı İngilizce bilgi kartları okuma çalışması yapılır.",
+            "badgeName": "Archaeology Explorer Badge",
+            "question": "Which place is famous for ancient ruins and archaeology in Marmaraereğlisi?",
+            "options": [
+              "Perinthos Ancient City",
+              "A supermarket",
+              "A bus station",
+              "A stadium"
+            ],
+            "correctIndex": 0
+          }
+        ]
       },
       {
-        "id": "birinci-tbmm",
-        "city": "Ankara",
-        "district": "Altındağ",
-        "name": "I. TBMM Binası (Kurtuluş Savaşı Müzesi)",
-        "latitude": 39.9421,
-        "longitude": 32.8543,
-        "grade": 8,
-        "lesson": "T.C. İnkılap Tarihi ve Atatürkçülük",
-        "description": "23 Nisan 1920'de açılan ve Millî Mücadele kararlarının alındığı tarihi meclis binasında millî egemenlik ve bağımsızlık süreci incelenir."
+        "id": "dereagzi-tumulusu",
+        "city": "Tekirdağ",
+        "district": "Marmaraereğlisi",
+        "name": "Dereağzı (Perinthos Tümülüsü)",
+        "address": "Dereağzı Bölgesi",
+        "hours": "Açık alan olarak dışarıdan gözlemlenebilir",
+        "latitude": 40.9645,
+        "longitude": 27.9125,
+        "grades": [6],
+        "description": "Marmaraereğlisi Dereağzı bölgesinde yer alan tarihi tümülüs alanıdır.",
+        "tasks": [
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "3. Öğrenme Alanı: Ortak Mirasımız",
+            "relation": "Tarihi tümülüs alanlarının korunması ve kaçak kazılara karşı kültürel miras bilinci incelenir.",
+            "badgeName": "Arkeolojik Koruma Rozeti",
+            "question": "Tarihi bir tümülüs alanında izinsiz kazı yapıldığını gören duyarlı bir vatandaşın ilk olarak ne yapması gerekir?",
+            "options": [
+              "Durumu en yakın güvenlik güçlerine veya müze müdürlüğüne bildirmek",
+              "Kazı alanından taş toplamak",
+              "Hiçbir şey yapmadan uzaklaşmak",
+              "Bölgeye izinsiz girmek"
+            ],
+            "correctIndex": 0
+          }
+        ]
       },
       {
-        "id": "anadolu-medeniyetleri-muzesi",
-        "city": "Ankara",
-        "district": "Altındağ",
-        "name": "Anadolu Medeniyetleri Müzesi",
-        "latitude": 39.9384,
-        "longitude": 32.8619,
-        "grade": 5,
-        "lesson": "Sosyal Bilgiler",
-        "description": "Paleolitik Çağ'dan Hitit, Frig ve Urartu uygarlıklarına uzanan eşsiz eserlerle Anadolu'nun kadim medeniyet tarihi keşfedilir."
+        "id": "gazi-omer-bey-camii",
+        "city": "Tekirdağ",
+        "district": "Malkara",
+        "name": "Gazi Ömer Bey Camii ve Türbesi",
+        "address": "Cami Atik Mah.",
+        "hours": "24 saat açık",
+        "latitude": 40.8901,
+        "longitude": 26.9015,
+        "grades": [6],
+        "description": "Malkara ilçesinde bulunan ve 15. yüzyıl sonlarına tarihlenen önemli bir Osmanlı dönemi mirasıdır.",
+        "tasks": [
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "3. Öğrenme Alanı: Ortak Mirasımız",
+            "relation": "15. yüzyıl Osmanlı mirası üzerinden bölgenin Türk-İslam yurdu olma süreci ve tarih bilinci kavranır.",
+            "badgeName": "Tarih Bilinci Rozeti",
+            "question": "15. yüzyıl Osmanlı mirası olan bu eserler hangi tarihsel sürecin somut kanıtıdır?",
+            "options": [
+              "Sanayi Devrimi'nin",
+              "Bölgenin Türk-İslam yurdu olma sürecinin",
+              "Coğrafi Keşiflerin",
+              "Uzay çağının"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "2. Tema: Bağımsızlık Yolu",
+            "relation": "Tarihi yapıdaki kitabeler ve yerel anlatılar üzerinden hikâye unsurları (mekân ve zaman) çalışılır.",
+            "badgeName": "Hikâye Unsurları Rozeti",
+            "question": "15. yüzyıldan kalma bir yapıyı anlatan tarihî bir hikâyede olayların gerçekleştiği yer ve zaman unsuruna ne ad verilir?",
+            "options": ["Mekân ve zaman", "Ana fikir", "Kafiye", "Terim anlam"],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Din Kültürü ve Ahlak Bilgisi",
+            "tag": "2. Ünite: Ramazan ve Oruç",
+            "relation": "Tarihi camilerde cemaatle kılınan teravih namazı ve toplumsal birlik duygusu incelenir.",
+            "badgeName": "Ramazan ve Birlik Rozeti",
+            "question": "Ramazan ayında camilerde yatsı namazından sonra cemaatle kılınan ve birlik duygusunu güçlendiren namaz hangisidir?",
+            "options": ["Bayram namazı", "Teravih namazı", "Cuma namazı", "Cenaze namazı"],
+            "correctIndex": 1
+          }
+        ]
       },
       {
-        "id": "mta-muzesi",
-        "city": "Ankara",
-        "district": "Çankaya",
-        "name": "MTA Şehit Cuma Dağ Tabiat Tarihi Müzesi",
-        "latitude": 39.9086,
-        "longitude": 32.8069,
-        "grade": 6,
-        "lesson": "Fen Bilimleri",
-        "description": "Fosil örnekleri, mineraller, kayaçlar ve yer kabuğunun geçirdiği değişimlerin gözlemlendiği bilim müzesidir."
+        "id": "hora-hoskoy-feneri",
+        "city": "Tekirdağ",
+        "district": "Şarköy",
+        "name": "(Hora) Hoşköy Feneri",
+        "address": "Hoşköy",
+        "hours": "İçi ziyarete kapalı olup dışarıdan gözlemlenebilir",
+        "latitude": 40.7186,
+        "longitude": 27.3228,
+        "grades": [6],
+        "description": "Şarköy Hoşköy'de yer alan; ışığın düzgün yansıması, mercek sistemleri ve çember geometrisiyle ilişkilendirilen tarihi deniz feneridir.",
+        "tasks": [
+          {
+            "subject": "Fen Bilimleri",
+            "tag": "4. Ünite • FB.6.4.1.2 (Işığın Yansıması)",
+            "relation": "Fener ışığının denizde kilometrelerce uzağa ulaşması ve ışığın düzgün yansıma kuralları incelenir.",
+            "badgeName": "Işık Kılavuzu Rozeti",
+            "question": "Deniz fenerinin aynasına yüzeyin normaliyle 35° açı yaparak gelen bir ışık ışını, yüzeyden kaç derecelik yansıma açısıyla yansır?",
+            "options": ["35°", "55°", "70°", "90°"],
+            "correctIndex": 0
+          },
+          {
+            "subject": "Matematik",
+            "tag": "6. Tema: Geometrik Nicelikler",
+            "relation": "Silindirik gövdeli deniz fenerinin dairesel tabanı üzerinden çemberin uzunluğu (π) hesaplamaları yapılır.",
+            "badgeName": "Çember ve Pi Rozeti",
+            "question": "Silindirik gövdeli fenerin dairesel tabanının yarıçapı 4 metre ise çevresi yaklaşık kaç metredir? (π = 3 alınız.)",
+            "options": ["12 m", "18 m", "24 m", "48 m"],
+            "correctIndex": 2
+          },
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "2. Öğrenme Alanı: Evimiz Dünya",
+            "relation": "Marmara Denizi kıyısındaki stratejik konumun denizcilik ve deniz ulaşım yolları üzerindeki önemi kavranır.",
+            "badgeName": "Deniz Yolları Kaşifi Rozeti",
+            "question": "Tekirdağ kıyılarında hem tarihi deniz fenerinin hem modern bir konteyner limanının bulunması bölgenin hangi avantajını gösterir?",
+            "options": [
+              "Yüksek dağlık araziye sahip olmasını",
+              "Önemli deniz ulaşım yolları üzerinde bulunmasını",
+              "Karasal iklime sahip olmasını",
+              "Denizciliğe kapalı olmasını"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "subject": "Türkçe",
+            "tag": "5. Tema: Bilim ve Teknoloji",
+            "relation": "Tarihi deniz fenerinin çalışma şeklini nesnel verilerle anlatan bilgilendirici metin türleri incelenir.",
+            "badgeName": "Bilgi Aktarıcı Rozeti",
+            "question": "Hoşköy Feneri'nin yapılış yılını, yüksekliğini ve çalışma şeklini nesnel verilerle anlatan bir yazı hangi metin türüne girer?",
+            "options": ["Bilgilendirici metin", "Şiir", "Masal", "Fabl"],
+            "correctIndex": 0
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 8: Life in the Universe & Future",
+            "relation": "Tarihi deniz feneri ile modern navigasyon sistemleri karşılaştırılır.",
+            "badgeName": "Sea Navigator Badge",
+            "question": "What is the English name for 'deniz feneri' that guides ships at sea?",
+            "options": ["Bridge", "Lighthouse", "Library", "Hospital"],
+            "correctIndex": 1
+          }
+        ]
       },
       {
-        "id": "anitkabir",
-        "city": "Ankara",
-        "district": "Çankaya",
-        "name": "Anıtkabir",
-        "latitude": 39.9251,
-        "longitude": 32.8369,
-        "grade": 8,
-        "lesson": "T.C. İnkılap Tarihi ve Atatürkçülük / Matematik",
-        "description": "Gazi Mustafa Kemal Atatürk'ün ebedi istirahatgâhında Cumhuriyet tarihi, millî değerler ve anıtsal mimaride altın oran ilkeleri incelenir."
-      },
-      {
-        "id": "ayasofya-camii",
-        "city": "İstanbul",
-        "district": "Fatih",
-        "name": "Ayasofya-i Kebir Cami-i Şerifi",
-        "latitude": 41.0086,
-        "longitude": 28.9802,
-        "grade": 7,
-        "lesson": "Sosyal Bilgiler / Matematik",
-        "description": "Devasa merkezi kubbe mühendisliği, pandantif geçiş sistemleri ve İstanbul'un fethiyle birlikte gelişen hoşgörü kültürü incelenir."
-      },
-      {
-        "id": "efes-antik-kenti",
-        "city": "İzmir",
-        "district": "Selçuk",
-        "name": "Efes Antik Kenti",
-        "latitude": 37.9390,
-        "longitude": 27.3417,
-        "grade": 5,
-        "lesson": "Sosyal Bilgiler / Türkçe",
-        "description": "Celsus Kütüphanesi ve Antik Tiyatro üzerinden ilk çağlarda bilim, sanat, akustiğin mimari kullanımı ve yazılı kültürün gelişimi incelenir."
-      }
-    ];
-
-    const FALLBACK_QUIZZES = [
-      {
-        "locationId": "asyaport",
-        "badgeName": "Lojistik ve Ticaret Kaşifi",
-        "question": "Asyaport Limanı'nın temel işlevi ve ülke ekonomisine katkısı nedir?",
-        "options": [
-          "Konteyner taşımacılığı ile uluslararası deniz ticaretini sağlamak",
-          "Sadece yolcu feribotlarına hizmet vermek",
-          "Tarım ürünlerini depolamak için tahıl silosu olarak çalışmak"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "namik-kemal-evi",
-        "badgeName": "Kültür ve Edebiyat Elçisi",
-        "question": "Tekirdağ'da adına müze ev bulunan ve 'Vatan Şairi' olarak bilinen edebiyatçımız kimdir?",
-        "options": ["Mehmet Akif Ersoy", "Namık Kemal", "Yahya Kemal Beyatlı"],
-        "correctIndex": 1
-      },
-      {
-        "locationId": "rustem-pasa-camii",
-        "badgeName": "Geometri ve Mimari Gözlemcisi",
-        "question": "Tekirdağ Rüstem Paşa Camii'nin mimari tasarımı hangi ünlü başmimara aittir?",
-        "options": ["Mimar Hayrettin", "Sedefkâr Mehmed Ağa", "Mimar Sinan"],
-        "correctIndex": 2
-      },
-      {
-        "locationId": "rakoczi-muzesi",
-        "badgeName": "Kültürlerarası Diplomasi Elçisi",
-        "question": "Rakoczi Müzesi hangi iki ülke arasındaki tarihi dostluk ve kültürel bağların simgesidir?",
-        "options": ["Türkiye - Macaristan", "Türkiye - Japonya", "Türkiye - İspanya"],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "tekirdag-arkeoloji-muzesi",
-        "badgeName": "Kültürel Miras Koruyucusu",
-        "question": "Arkeoloji müzelerinde sergilenen antik sikkeler ve günlük eşyalar bize en çok hangi konuda bilgi verir?",
-        "options": [
-          "Geçmiş uygarlıkların ekonomik ve sosyal yaşam biçimleri",
-          "Gelecekteki uzay yolculuklarının rotaları",
-          "Modern bilgisayar yazılımlarının çalışma prensipleri"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "ibrahim-balaban-muzesi",
-        "badgeName": "Sanat ve Estetik Gözlemcisi",
-        "question": "Ressam İbrahim Balaban'ın tablolarında en sık işlediği temel tema nedir?",
-        "options": [
-          "Anadolu insanının emeği, köy yaşamı ve doğayla uyumu",
-          "Uzay istasyonları ve bilim kurgu sahneleri",
-          "Soyut geometrik bilgisayar grafikleri"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "yahya-kemal-kultur-merkezi",
-        "badgeName": "Şehir ve Şiir Yolcusu",
-        "question": "Çocukluğu Tekirdağ'da geçen ve eserlerinde Türk tarihi ile İstanbul sevgisini işleyen şairimiz kimdir?",
-        "options": ["Yahya Kemal Beyatlı", "Orhan Veli Kanık", "Cahit Sıtkı Tarancı"],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "corlu-kalesi",
-        "badgeName": "Tarihi Coğrafya Araştırmacısı",
-        "question": "Çorlu'nun tarih boyunca önemli bir yerleşim ve savunma merkezi olmasının temel coğrafi nedeni nedir?",
-        "options": [
-          "İstanbul'u Avrupa'ya bağlayan ana ulaşım yolları üzerinde bulunması",
-          "Yüksek dağ zirvelerinin arasında tamamen izole kalması",
-          "Büyük bir okyanus kıyısında yer alması"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "suleymaniye-camii-corlu",
-        "badgeName": "Klasik Mimari Kaşifi",
-        "question": "Osmanlı dönemi cami mimarisinde merkezî kubbenin ağırlığını yan duvarlara dengeli aktarmak için hangi geometrik ilkeden yararlanılır?",
-        "options": [
-          "Simetri ve ağırlık merkezinin dengeli dağılımı",
-          "Rastgele seçilmiş asimetrik açılar",
-          "Yalnızca ahşap asma köprü tekniği"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "erikli-sahili-falezler",
-        "badgeName": "Atmosfer ve Rüzgâr Gözlemcisi",
-        "question": "Uçmakdere'de yamaç paraşütüne olanak sağlayan rüzgârların temel oluşum sebebi nedir?",
-        "options": [
-          "Kara ve deniz arasındaki sıcaklık ve basınç farkları",
-          "Deniz suyunun tuzluluk oranının sabit kalması",
-          "Bölgedeki bitki örtüsünün tek tip olması"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "murefte-bagcilik",
-        "badgeName": "İklim ve Tarım Bilimcisi",
-        "question": "Şarköy ve Mürefte kıyılarında Akdeniz iklimine özgü ürünlerin yetişebilmesi hangi kavramla açıklanır?",
-        "options": ["Mikroklima (yerel iklim özelliği)", "Kutup iklimi etkisi", "Çölleşme süreci"],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "hora-feneri",
-        "badgeName": "Optik ve Denizcilik Kaşifi",
-        "question": "Hora Feneri gibi deniz fenerlerinde ışık kaynağının kilometrelerce uzaktan görülebilmesini sağlayan temel fizik ilkesi nedir?",
-        "options": [
-          "Özel merceklerle ışığın kırılarak tek yönde odaklanması",
-          "Ses dalgalarının su altında yankılanması",
-          "Mıknatısların kuzey-güney yönünü göstermesi"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "perinthos-antik-kenti",
-        "badgeName": "Antik Liman Arkeoloğu",
-        "question": "Marmaraereğlisi'ndeki Perinthos Antik Kenti'nin ilk çağlarda önemli bir ticaret merkezi olmasını sağlayan coğrafi özelliği nedir?",
-        "options": [
-          "Doğal korunaklı bir limana sahip olması",
-          "Denizden tamamen uzak bir çöl ortasında bulunması",
-          "Sürekli buzullarla kaplı olması"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "gungormez-magaralari",
-        "badgeName": "Yer Şekilleri Gözlemcisi",
-        "question": "Saray ilçesindeki doğal mağaraların ve yer altı boşluklarının oluşumunda hangi doğa olayı etkilidir?",
-        "options": [
-          "Yer altı sularının kayaçları zamanla çözüp aşındırması",
-          "Rüzgârın deniz dalgalarını dondurması",
-          "Orman ağaçlarının kökleriyle kayaları eritmesi"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "ayas-pasa-camii-saray",
-        "badgeName": "Vakıf Kültürü ve Simetri Kaşifi",
-        "question": "Osmanlı döneminde camilerin etrafında medrese, çeşme ve aşevi gibi yapılarla birlikte oluşturulan yapı topluluğuna ne ad verilir?",
-        "options": ["Külliye", "Kervansaray", "Bedesten"],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "gazi-suleyman-pasa-camii",
-        "badgeName": "Rumeli Tarihi Araştırmacısı",
-        "question": "Malkara'daki Gazi Süleyman Paşa Camii hangi tarihi süreçte inşa edilmiştir?",
-        "options": [
-          "Osmanlı Devleti'nin Rumeli'ye geçişi ve Trakya'nın fethi döneminde",
-          "Cumhuriyet'in ilanından hemen sonra",
-          "İlk Çağ'da Lidyalılar döneminde"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "guzelce-hasan-bey-camii",
-        "badgeName": "Mimari Miras Gözlemcisi",
-        "question": "Tarihi camilerin giriş kapılarında ve pencere kemerlerinde kullanılan geometrik desenlerin temel amacı nedir?",
-        "options": [
-          "Estetik uyum, oran-orantı ve düzen duygusu oluşturmak",
-          "Binanın ağırlığını iki katına çıkarmak",
-          "Güneş ışığının içeri girmesini tamamen engellemek"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "hayrabolu-aycicegi-havzasi",
-        "badgeName": "Tarım ve Ekosistem Bilimcisi",
-        "question": "Hayrabolu ovasında yaygın olarak yetiştirilen ayçiçeği bitkisinin gelişimi için en temel ihtiyaçlarından biri nedir?",
-        "options": [
-          "Bol güneş ışığı ve uygun toprak nemi",
-          "Karanlık ve sürekli donmuş toprak",
-          "Tuzlu deniz suyu ile sulama"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "cerkezkoy-osb",
-        "badgeName": "Sürdürülebilir Üretim Elçisi",
-        "question": "Organize sanayi bölgelerinde atık suların arıtılması ve ambalajların geri dönüştürülmesi hangi kavrama katkı sağlar?",
-        "options": [
-          "Sürdürülebilir kalkınma ve kaynak tasarrufu",
-          "Doğal kaynakların hızla tükenmesi",
-          "Enerji tüketiminin gereksiz artması"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "kazak-golu",
-        "badgeName": "Sulak Alan Doğa Koruyucusu",
-        "question": "Kapaklı'daki Kazak Gölü gibi sulak alanların korunması neden önemlidir?",
-        "options": [
-          "Su kuşları, balıklar ve bitkiler için biyoçeşitliliği barındırdığı için",
-          "Yalnızca kış sporları yapıldığı için",
-          "Hiçbir canlı türüne ev sahipliği yapmadığı için"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "muratli-ataturk-evi",
-        "badgeName": "Cumhuriyet ve Göç Tarihçisi",
-        "question": "Muratlı'daki Atatürk Evi'nin müze olarak korunmasının temel amacı nedir?",
-        "options": [
-          "Cumhuriyet'in ilk yıllarındaki iskân politikalarını ve Atatürk'ün Trakya ziyaretini gelecek nesillere aktarmak",
-          "Modern demiryolu lokomotiflerini tamir etmek",
-          "Bölgedeki hava sıcaklığını ölçmek"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "ergene-havzasi",
-        "badgeName": "Su Kaynakları Koruyucusu",
-        "question": "Ergene Havzası gibi akarsu havzalarında su kirliliğini önlemek için alınması gereken en temel önlem nedir?",
-        "options": [
-          "Evsel ve endüstriyel atıkların arıtılarak doğaya verilmesi",
-          "Atıkların doğrudan akarsu yataklarına bırakılması",
-          "Tarımda aşırı kimyasal gübre kullanılması"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "birinci-tbmm",
-        "badgeName": "Millî İrade Tarihçisi",
-        "question": "I. Türkiye Büyük Millet Meclisi hangi tarihte açılmıştır?",
-        "options": ["23 Nisan 1920", "29 Ekim 1923", "19 Mayıs 1919"],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "anadolu-medeniyetleri-muzesi",
-        "badgeName": "Anadolu Uygarlıkları Uzmanı",
-        "question": "Anadolu'da tarihte bilinen ilk yazılı antlaşma olan Kadeş Antlaşması'nı imzalayan uygarlık hangisidir?",
-        "options": ["Frigler", "Hititler", "Lidyalılar"],
-        "correctIndex": 1
-      },
-      {
-        "locationId": "mta-muzesi",
-        "badgeName": "Yer Bilimleri Araştırmacısı",
-        "question": "MTA Tabiat Tarihi Müzesi'nde incelenen fosiller bize hangi konuda bilgi verir?",
-        "options": [
-          "Geçmiş jeolojik devirlerde yaşamış canlılar ve yer kabuğu tarihi",
-          "Yalnızca günümüzdeki hava durumu tahminleri",
-          "Yapay uyduların yörünge hareketleri"
-        ],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "anitkabir",
-        "badgeName": "Cumhuriyet Değerleri Elçisi",
-        "question": "Anıtkabir'in mimari tasarımında temel alınan ve doğada da sıkça rastlanan estetik oran hangisidir?",
-        "options": ["Altın Oran", "Pi Sayısı Sabiti", "Richter Ölçeği"],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "ayasofya-camii",
-        "badgeName": "Kubbe Mühendisliği Kaşifi",
-        "question": "Ayasofya'da kare planlı bir yapı üzerine dairesel dev kubbenin oturtulmasını sağlayan geçiş elemanına ne ad verilir?",
-        "options": ["Pandantif", "Minare", "Şadırvan"],
-        "correctIndex": 0
-      },
-      {
-        "locationId": "efes-antik-kenti",
-        "badgeName": "Antik Çağ Bilim ve Sanat Yolcusu",
-        "question": "Efes Antik Tiyatrosu'nun en üst basamağından bile sahnedeki sesin net duyulabilmesi hangi bilim dalının mimariye uygulanmasıyla ilgilidir?",
-        "options": ["Akustik (Ses Bilimi)", "Optik (Işık Bilimi)", "Botanik (Bitki Bilimi)"],
-        "correctIndex": 0
+        "id": "kutman-saraplari-murefte",
+        "city": "Tekirdağ",
+        "district": "Şarköy",
+        "name": "Mürefte Bağcılık Bölgesi (Kutman Müzesi / Tesisleri)",
+        "address": "Mürefte, Yalı Cad.",
+        "hours": "Her gün 11:00–00:00",
+        "latitude": 40.6682,
+        "longitude": 27.2465,
+        "grades": [6],
+        "description": "Şarköy Mürefte'de yer alan ve bölgenin köklü üzüm bağcılığı ile tarıma dayalı yerel üretim kültürünü yansıtan noktadır.",
+        "tasks": [
+          {
+            "subject": "Sosyal Bilgiler",
+            "tag": "5. Öğrenme Alanı: Hayatımızdaki Ekonomi",
+            "relation": "Şarköy-Mürefte hattındaki köklü bağcılık geleneği üzerinden iklim ve toprak özelliklerinin ekonomik faaliyete etkisi incelenir.",
+            "badgeName": "Yerel Üretim Kaşifi Rozeti",
+            "question": "Şarköy-Mürefte hattında üzüm bağcılığının köklü bir ekonomik faaliyet olması neyin göstergesidir?",
+            "options": [
+              "İklim ve toprak özelliklerinin ekonomik faaliyeti belirlemesinin",
+              "Bölgede hiç yağış olmamasının",
+              "Sadece ağır sanayi bulunmasının",
+              "Deniz ulaşımının olmamasının"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "subject": "İngilizce",
+            "tag": "Theme 6: Life in the World & Culture",
+            "relation": "Yöresel tarım kültürü ve bağcılık (vineyard, grapes) İngilizce kelimelerle tanıtılır.",
+            "badgeName": "Local Culture Badge",
+            "question": "Mürefte in Şarköy is famous for its vineyards. Which fruit grows in a vineyard?",
+            "options": ["Bananas", "Grapes", "Oranges", "Pineapples"],
+            "correctIndex": 1
+          }
+        ]
       }
     ];
 
@@ -1308,45 +2629,59 @@
       sosyal: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
       matematik: `<svg viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>`,
       turkce: `<svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
-      sanat: `<svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
+      ingilizce: `<svg viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>`,
       din: `<svg viewBox="0 0 24 24"><path d="M12 3c-4.5 3-7 6-7 10v8h14v-8c0-4-2.5-7-7-10Z"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/><path d="M12 1v2"/></svg>`,
       default: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg>`
     };
 
-    // Lokasyonun ders ve sınıf listesini dizi olarak ayrıştırır
-    function getParsedLessons(loc) {
-      if (!loc.lesson) return [];
-      return loc.lesson.split('/').map(s => s.trim()).filter(Boolean);
-    }
-
-    function getParsedGrades(loc) {
-      if (Array.isArray(loc.grade)) return loc.grade.map(String);
-      return String(loc.grade).split(/[,/]/).map(s => s.trim()).filter(Boolean);
+    function getUniqueSubjects(loc) {
+      return [...new Set(loc.tasks.map(t => t.subject))];
     }
 
     function isMultiDomain(loc) {
-      const lessons = getParsedLessons(loc);
-      const grades = getParsedGrades(loc);
-      return lessons.length >= 2 || grades.length >= 2;
+      return getUniqueSubjects(loc).length >= 2 || (loc.grades && loc.grades.length >= 2);
     }
 
-    function getIconSvgForLocation(loc) {
-      if (isMultiDomain(loc)) {
+    function getIconSvgForLocation(loc, selectedLesson = 'ALL') {
+      const subjects = getUniqueSubjects(loc);
+
+      if (selectedLesson === 'ALL' && isMultiDomain(loc)) {
         return SUBJECT_SVGS.multi;
       }
 
-      const singleLesson = (getParsedLessons(loc)[0] || '').toLocaleLowerCase('tr');
-      if (singleLesson.includes('fen')) return SUBJECT_SVGS.fen;
-      if (singleLesson.includes('sosyal') || singleLesson.includes('inkılap') || singleLesson.includes('tarih')) return SUBJECT_SVGS.sosyal;
-      if (singleLesson.includes('matematik')) return SUBJECT_SVGS.matematik;
-      if (singleLesson.includes('türkçe')) return SUBJECT_SVGS.turkce;
-      if (singleLesson.includes('görsel') || singleLesson.includes('sanat')) return SUBJECT_SVGS.sanat;
-      if (singleLesson.includes('din')) return SUBJECT_SVGS.din;
+      const targetSubject = (selectedLesson !== 'ALL' ? selectedLesson : (subjects[0] || '')).toLocaleLowerCase('tr');
+      if (targetSubject.includes('fen')) return SUBJECT_SVGS.fen;
+      if (targetSubject.includes('sosyal')) return SUBJECT_SVGS.sosyal;
+      if (targetSubject.includes('matematik')) return SUBJECT_SVGS.matematik;
+      if (targetSubject.includes('türkçe')) return SUBJECT_SVGS.turkce;
+      if (targetSubject.includes('ingilizce')) return SUBJECT_SVGS.ingilizce;
+      if (targetSubject.includes('din')) return SUBJECT_SVGS.din;
 
       return SUBJECT_SVGS.default;
     }
 
-    const map = L.map('map', { zoomControl: false }).setView([41.0, 27.5], 9);
+    // Lokasyonun rozet kazanım durumunu hesaplar: 'none', 'partial', 'earned'
+    function getLocationBadgeStatus(loc, selectedLesson = 'ALL') {
+      const relevantTasks = selectedLesson === 'ALL'
+        ? loc.tasks
+        : loc.tasks.filter(t => t.subject === selectedLesson);
+
+      if (relevantTasks.length === 0) return 'none';
+
+      let earnedCount = 0;
+      relevantTasks.forEach((task) => {
+        const taskIndex = loc.tasks.indexOf(task);
+        if (localStorage.getItem(`badge_${loc.id}_${taskIndex}`) === 'earned') {
+          earnedCount++;
+        }
+      });
+
+      if (earnedCount === 0) return 'none';
+      if (earnedCount === relevantTasks.length) return 'earned';
+      return 'partial';
+    }
+
+    const map = L.map('map', { zoomControl: false }).setView([41.02, 27.52], 9);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     const baseTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
@@ -1371,24 +2706,25 @@
       }
     });
 
-    let allLocations = [];
-    let quizMap = {};
     let markersLayer = L.layerGroup().addTo(map);
     let markerInstances = {};
     let locationById = {};
+    LOCATIONS_DATA.forEach(loc => { locationById[loc.id] = loc; });
 
     function isMobileView() {
       return window.innerWidth <= 640;
     }
 
-    function createCustomIcon(loc, isEarned) {
-      const multiClass = isMultiDomain(loc) ? 'multi-subject' : '';
-      const svgHtml = getIconSvgForLocation(loc);
+    function createCustomIcon(loc, selectedLesson = 'ALL') {
+      const status = getLocationBadgeStatus(loc, selectedLesson);
+      const statusClass = status === 'earned' ? 'earned' : (status === 'partial' ? 'partial' : '');
+      const multiClass = (selectedLesson === 'ALL' && isMultiDomain(loc)) ? 'multi-subject' : '';
+      const svgHtml = getIconSvgForLocation(loc, selectedLesson);
 
       return L.divIcon({
         className: 'custom-pin-wrapper',
         html: `
-          <div class="custom-pin ${isEarned ? 'earned' : ''} ${multiClass}">
+          <div class="custom-pin ${statusClass} ${multiClass}">
             <div class="pin-icon-inner">${svgHtml}</div>
           </div>
         `,
@@ -1398,58 +2734,21 @@
       });
     }
 
-    function initializeData(locations, quizzes) {
-      allLocations = locations;
-      locationById = {};
-      locations.forEach(loc => { locationById[loc.id] = loc; });
-      quizzes.forEach(q => { quizMap[q.locationId] = q; });
-
-      populateDistrictSelects(locations);
-      syncDependentFilters('initial');
-    }
-
-    Promise.all([
-      fetch('./locations.json?v=6').then(r => {
-        if (!r.ok) throw new Error('locations.json yüklenemedi');
-        return r.json();
-      }),
-      fetch('./quizzes.json?v=6').then(r => {
-        if (!r.ok) throw new Error('quizzes.json yüklenemedi');
-        return r.json();
-      })
-    ])
-    .then(([locations, quizzes]) => {
-      initializeData(locations, quizzes);
-    })
-    .catch(err => {
-      console.warn('Harici JSON yerine yerleşik veri seti kullanılıyor:', err.message);
-      initializeData(FALLBACK_LOCATIONS, FALLBACK_QUIZZES);
-    });
-
-    function populateDistrictSelects(locations) {
-      const districtMap = new Map();
-      locations.forEach(loc => {
-        const district = loc.district || 'Merkez';
-        const city = loc.city || '';
-        if (!districtMap.has(district)) {
-          districtMap.set(district, city);
-        }
-      });
-
+    function populateDistrictSelects() {
+      const districts = [...new Set(LOCATIONS_DATA.map(loc => loc.district))];
       const initialSelect = document.getElementById('initial-district-select');
       const floatingSelect = document.getElementById('floating-district-select');
 
       initialSelect.innerHTML = '';
       floatingSelect.innerHTML = '';
 
-      districtMap.forEach((city, district) => {
-        const optionText = city ? `${district} (${city})` : district;
-        initialSelect.add(new Option(optionText, district));
-        floatingSelect.add(new Option(optionText, district));
+      districts.forEach(district => {
+        initialSelect.add(new Option(district, district));
+        floatingSelect.add(new Option(district, district));
       });
 
-      initialSelect.add(new Option('Tüm İlçeler', 'ALL'));
-      floatingSelect.add(new Option('Tüm İlçeler', 'ALL'));
+      initialSelect.add(new Option('Tüm Tekirdağ (31 Nokta)', 'ALL'));
+      floatingSelect.add(new Option('Tüm Tekirdağ', 'ALL'));
     }
 
     function syncDependentFilters(prefix, changedField = 'district') {
@@ -1462,44 +2761,41 @@
       const prevLesson = lessonEl.value || 'ALL';
 
       const byDistrict = selectedDistrict === 'ALL'
-        ? allLocations
-        : allLocations.filter(loc => (loc.district || 'Merkez') === selectedDistrict);
+        ? LOCATIONS_DATA
+        : LOCATIONS_DATA.filter(loc => loc.district === selectedDistrict);
 
       if (changedField === 'district') {
         const gradeSet = new Set();
-        byDistrict.forEach(loc => {
-          getParsedGrades(loc).forEach(g => gradeSet.add(g));
-        });
+        byDistrict.forEach(loc => loc.grades.forEach(g => gradeSet.add(String(g))));
 
         gradeEl.innerHTML = '';
         gradeEl.add(new Option('Tüm Sınıflar', 'ALL'));
-
         Array.from(gradeSet).sort((a, b) => Number(a) - Number(b)).forEach(g => {
           gradeEl.add(new Option(`${g}. Sınıf`, g));
         });
-
         gradeEl.value = gradeSet.has(prevGrade) ? prevGrade : 'ALL';
       }
 
       const currentGrade = gradeEl.value;
       const byDistrictAndGrade = currentGrade === 'ALL'
         ? byDistrict
-        : byDistrict.filter(loc => getParsedGrades(loc).includes(currentGrade));
+        : byDistrict.filter(loc => loc.grades.map(String).includes(currentGrade));
 
       const lessonSet = new Set();
       byDistrictAndGrade.forEach(loc => {
-        getParsedLessons(loc).forEach(l => lessonSet.add(l));
+        loc.tasks.forEach(t => lessonSet.add(t.subject));
       });
 
       lessonEl.innerHTML = '';
       lessonEl.add(new Option('Tüm Dersler', 'ALL'));
-
       Array.from(lessonSet).sort((a, b) => a.localeCompare(b, 'tr')).forEach(lesson => {
         lessonEl.add(new Option(lesson, lesson));
       });
-
       lessonEl.value = lessonSet.has(prevLesson) ? prevLesson : 'ALL';
     }
+
+    populateDistrictSelects();
+    syncDependentFilters('initial');
 
     document.getElementById('initial-district-select').addEventListener('change', () => {
       syncDependentFilters('initial', 'district');
@@ -1508,56 +2804,86 @@
       syncDependentFilters('initial', 'grade');
     });
 
-    function buildQuizHtml(locId, autoOpen = false) {
-      const quiz = quizMap[locId];
-      if (!quiz) return '';
+    function buildSingleTaskHtml(locId, taskIndex, autoOpen = false) {
+      const loc = locationById[locId];
+      const task = loc.tasks[taskIndex];
+      const storageKey = `badge_${locId}_${taskIndex}`;
+      const isEarned = localStorage.getItem(storageKey) === 'earned';
 
-      const isEarned = localStorage.getItem('badge_' + locId) === 'earned';
-
+      let actionHtml = '';
       if (isEarned) {
-        return `
+        actionHtml = `
           <div class="badge-earned-box">
-            <div class="badge-earned-title"><span>🏆</span> Rozet Kazanıldı: ${quiz.badgeName}</div>
-            <button class="retry-btn" onclick="resetQuiz(event, '${locId}')">↻ Değerlendirmeyi Tekrar Çöz</button>
+            <div class="badge-earned-title"><span>🏆</span> ${task.badgeName} Kazanıldı</div>
+            <button class="retry-btn" onclick="resetTaskQuiz(event, '${locId}', ${taskIndex})">↻ Soruyu Tekrar Çöz</button>
+          </div>
+        `;
+      } else {
+        const optionsHtml = task.options.map((opt, idx) =>
+          `<button class="opt-btn" onclick="checkTaskAnswer(event, this, '${locId}', ${taskIndex}, ${idx})">${opt}</button>`
+        ).join('');
+
+        actionHtml = `
+          <button class="quiz-btn" id="btn-${locId}-${taskIndex}" style="display:${autoOpen ? 'none' : 'flex'};" onclick="startTaskQuiz(event, '${locId}', ${taskIndex})">
+            Rozet Görevini Başlat
+          </button>
+          <div class="quiz-box" id="quiz-${locId}-${taskIndex}" style="display:${autoOpen ? 'block' : 'none'};">
+            <p class="quiz-question">${task.question}</p>
+            ${optionsHtml}
+            <div class="feedback-msg" id="feedback-${locId}-${taskIndex}">Yanlış cevap, tekrar deneyiniz.</div>
           </div>
         `;
       }
 
-      const safeBadgeName = quiz.badgeName.replace(/'/g, "\\'");
-      const optionsHtml = quiz.options.map((opt, idx) =>
-        `<button class="opt-btn" onclick="checkAnswer(event, this, '${locId}', ${idx}, ${quiz.correctIndex}, '${safeBadgeName}')">${opt}</button>`
-      ).join('');
-
       return `
-        <button class="quiz-btn" id="btn-${locId}" style="display:${autoOpen ? 'none' : 'flex'};" onclick="startQuiz(event, '${locId}')">Değerlendirmeyi Başlat</button>
-        <div class="quiz-box" id="quiz-${locId}" style="display:${autoOpen ? 'block' : 'none'};">
-          <p class="quiz-question">${quiz.question}</p>
-          ${optionsHtml}
-          <div class="feedback-msg" id="feedback-${locId}">Yanlış cevap, tekrar deneyiniz.</div>
+        <div class="subject-task-card" id="task-card-${locId}-${taskIndex}">
+          <div class="subject-task-header">
+            <span class="subject-name-pill">${task.subject}</span>
+            <span class="outcome-pill">${task.tag}</span>
+          </div>
+          <p class="subject-relation-text">${task.relation}</p>
+          <div id="task-action-${locId}-${taskIndex}">
+            ${actionHtml}
+          </div>
         </div>
       `;
     }
 
-    function buildPopupContent(loc, autoOpenQuiz = false) {
+    function buildPopupContent(loc) {
+      const selectedLesson = document.getElementById('floating-lesson-select').value || 'ALL';
       const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${loc.latitude},${loc.longitude}`;
-      const gradesLabel = getParsedGrades(loc).map(g => `${g}. Sınıf`).join(', ');
-      const multiTag = isMultiDomain(loc)
-        ? `<span class="tag tag-multi">★ Çoklu Alan</span>`
-        : '';
+
+      const subjects = getUniqueSubjects(loc);
+      const subjectTags = subjects.map(s => `<span class="tag tag-lesson">${s}</span>`).join('');
+      const multiTag = isMultiDomain(loc) ? `<span class="tag tag-multi">★ ${subjects.length} Ders</span>` : '';
+
+      // Seçili ders varsa onu en üste al, diğer dersleri altına sırala
+      const orderedIndices = loc.tasks.map((_, i) => i).sort((a, b) => {
+        if (selectedLesson === 'ALL') return a - b;
+        const aMatch = loc.tasks[a].subject === selectedLesson ? 0 : 1;
+        const bMatch = loc.tasks[b].subject === selectedLesson ? 0 : 1;
+        return aMatch - bMatch;
+      });
+
+      const tasksHtml = orderedIndices.map((taskIdx, pos) => {
+        // Eğer belirli bir ders filtrelenmişse ve bu ilk sıradaki eşleşen ders ise soruyu otomatik açık getir
+        const shouldAutoOpen = selectedLesson !== 'ALL' && pos === 0 && loc.tasks[taskIdx].subject === selectedLesson;
+        return buildSingleTaskHtml(loc.id, taskIdx, shouldAutoOpen);
+      }).join('');
 
       return `
         <div class="popup-card">
           <div class="popup-meta">
-            <span class="tag tag-lesson">${loc.lesson}</span>
-            <span class="tag tag-grade">${gradesLabel}</span>
+            <span class="tag tag-grade">${loc.grades.join(', ')}. Sınıf</span>
             ${multiTag}
+            ${subjectTags}
           </div>
           <h3 class="popup-title">${loc.name}</h3>
-          <p class="popup-location">📍 ${loc.district || 'Merkez'} / ${loc.city}</p>
+          <p class="popup-location">📍 ${loc.district} • ${loc.address}</p>
+          <div class="popup-hours">🕒 <strong>Ziyaret Bilgisi:</strong> ${loc.hours}</div>
           <p class="popup-desc">${loc.description}</p>
-          <div id="quiz-container-${loc.id}">
-            ${buildQuizHtml(loc.id, autoOpenQuiz)}
-          </div>
+          <div class="section-subtitle">Saha Gözlem ve Rozet Görevleri</div>
+          ${tasksHtml}
           <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="directions-btn">
             🧭 Yol Tarifi Al (Google Haritalar)
           </a>
@@ -1567,7 +2893,7 @@
 
     function openMobileSheet(loc) {
       map.closePopup();
-      document.getElementById('mobile-sheet-body').innerHTML = buildPopupContent(loc, false);
+      document.getElementById('mobile-sheet-body').innerHTML = buildPopupContent(loc);
       document.getElementById('mobile-sheet-backdrop').classList.add('active');
       document.getElementById('mobile-bottom-sheet').classList.add('active');
 
@@ -1586,10 +2912,10 @@
       markersLayer.clearLayers();
       markerInstances = {};
 
-      const filtered = allLocations.filter(loc => {
-        const districtMatch = selectedDistrict === 'ALL' || (loc.district || 'Merkez') === selectedDistrict;
-        const gradeMatch = selectedGrade === 'ALL' || getParsedGrades(loc).includes(selectedGrade);
-        const lessonMatch = selectedLesson === 'ALL' || getParsedLessons(loc).includes(selectedLesson);
+      const filtered = LOCATIONS_DATA.filter(loc => {
+        const districtMatch = selectedDistrict === 'ALL' || loc.district === selectedDistrict;
+        const gradeMatch = selectedGrade === 'ALL' || loc.grades.map(String).includes(selectedGrade);
+        const lessonMatch = selectedLesson === 'ALL' || loc.tasks.some(t => t.subject === selectedLesson);
         return districtMatch && gradeMatch && lessonMatch;
       });
 
@@ -1604,10 +2930,8 @@
       const bounds = [];
 
       filtered.forEach(loc => {
-        const isEarned = localStorage.getItem('badge_' + loc.id) === 'earned';
-
         const marker = L.marker([loc.latitude, loc.longitude], {
-          icon: createCustomIcon(loc, isEarned)
+          icon: createCustomIcon(loc, selectedLesson)
         });
 
         marker.on('click', (e) => {
@@ -1616,7 +2940,7 @@
             openMobileSheet(loc);
           } else {
             marker.unbindPopup();
-            marker.bindPopup(buildPopupContent(loc, false), { maxWidth: 340 }).openPopup();
+            marker.bindPopup(buildPopupContent(loc), { maxWidth: 360 }).openPopup();
           }
         });
 
@@ -1681,22 +3005,25 @@
       );
     });
 
-    function startQuiz(e, id) {
+    function startTaskQuiz(e, locId, taskIndex) {
       e.stopPropagation();
-      document.getElementById('btn-' + id).style.display = 'none';
-      document.getElementById('quiz-' + id).style.display = 'block';
+      document.getElementById(`btn-${locId}-${taskIndex}`).style.display = 'none';
+      document.getElementById(`quiz-${locId}-${taskIndex}`).style.display = 'block';
     }
 
-    function checkAnswer(e, btnElement, id, selectedIdx, correctIdx, badgeName) {
+    function checkTaskAnswer(e, btnElement, locId, taskIndex, selectedIdx) {
       e.stopPropagation();
-      const feedbackEl = document.getElementById('feedback-' + id);
+      const loc = locationById[locId];
+      const task = loc.tasks[taskIndex];
+      const feedbackEl = document.getElementById(`feedback-${locId}-${taskIndex}`);
 
-      if (selectedIdx === correctIdx) {
-        localStorage.setItem('badge_' + id, 'earned');
-        document.getElementById('quiz-container-' + id).innerHTML = buildQuizHtml(id, false);
+      if (selectedIdx === task.correctIndex) {
+        localStorage.setItem(`badge_${locId}_${taskIndex}`, 'earned');
+        document.getElementById(`task-card-${locId}-${taskIndex}`).outerHTML = buildSingleTaskHtml(locId, taskIndex, false);
 
-        if (markerInstances[id] && locationById[id]) {
-          markerInstances[id].setIcon(createCustomIcon(locationById[id], true));
+        const selectedLesson = document.getElementById('floating-lesson-select').value || 'ALL';
+        if (markerInstances[locId]) {
+          markerInstances[locId].setIcon(createCustomIcon(loc, selectedLesson));
         }
       } else {
         btnElement.classList.add('wrong');
@@ -1704,13 +3031,15 @@
       }
     }
 
-    function resetQuiz(e, id) {
+    function resetTaskQuiz(e, locId, taskIndex) {
       e.stopPropagation();
-      localStorage.removeItem('badge_' + id);
-      document.getElementById('quiz-container-' + id).innerHTML = buildQuizHtml(id, true);
+      const loc = locationById[locId];
+      localStorage.removeItem(`badge_${locId}_${taskIndex}`);
+      document.getElementById(`task-card-${locId}-${taskIndex}`).outerHTML = buildSingleTaskHtml(locId, taskIndex, true);
 
-      if (markerInstances[id] && locationById[id]) {
-        markerInstances[id].setIcon(createCustomIcon(locationById[id], false));
+      const selectedLesson = document.getElementById('floating-lesson-select').value || 'ALL';
+      if (markerInstances[locId]) {
+        markerInstances[locId].setIcon(createCustomIcon(loc, selectedLesson));
       }
     }
   </script>
