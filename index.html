@@ -210,22 +210,22 @@
       touch-action: manipulation;
     }
 
-    /* Renk Açıklaması (Lejant) */
+    /* Renk ve İkon Açıklaması (Lejant) */
     .map-legend {
       position: fixed;
       bottom: calc(18px + env(safe-area-inset-bottom));
       left: 12px;
       z-index: 500;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.09);
       border: 1px solid var(--border-color);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-main);
@@ -238,8 +238,8 @@
     }
 
     .legend-dot {
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       border: 2px solid #fff;
       box-shadow: 0 1px 4px rgba(0,0,0,0.25);
@@ -249,20 +249,38 @@
     .legend-dot.blue { background: var(--primary); }
     .legend-dot.green { background: var(--success); }
 
-    /* Özel Marker (Pin) Tasarımı */
+    .legend-divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 2px 0;
+    }
+
+    .legend-icon-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Özel İkonlu Marker (Pin) Tasarımı */
     .custom-pin-wrapper {
       background: transparent;
       border: none;
     }
 
     .custom-pin {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50% 50% 50% 0;
       background: var(--primary);
       position: relative;
       transform: rotate(-45deg);
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
       border: 2.5px solid #ffffff;
       display: flex;
       align-items: center;
@@ -272,15 +290,32 @@
 
     .custom-pin.earned {
       background: var(--success);
-      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.45);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.45);
     }
 
-    .custom-pin::after {
-      content: '';
-      width: 12px;
-      height: 12px;
-      background: #ffffff;
-      border-radius: 50%;
+    .custom-pin.multi-subject {
+      border: 2.5px solid #fde047;
+    }
+
+    /* İçteki ikonu düzeltmek için ters döndürme */
+    .pin-icon-inner {
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      width: 22px;
+      height: 22px;
+    }
+
+    .pin-icon-inner svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     /* Boş Sonuç Uyarısı */
@@ -431,6 +466,11 @@
     .tag-grade {
       background: #f1f5f9;
       color: var(--text-muted);
+    }
+
+    .tag-multi {
+      background: #fef9c3;
+      color: #854d0e;
     }
 
     .popup-title {
@@ -652,10 +692,19 @@
     </div>
   </div>
 
-  <!-- Renk Durum Göstergesi -->
+  <!-- Renk ve İkon Durum Göstergesi -->
   <div class="map-legend" id="map-legend" style="display: none;">
     <div class="legend-item"><span class="legend-dot blue"></span> Keşfedilmeyi Bekliyor</div>
     <div class="legend-item"><span class="legend-dot green"></span> Rozet Kazanıldı</div>
+    <div class="legend-divider"></div>
+    <div class="legend-item">
+      <span class="legend-icon-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+      </span>
+      Disiplinler Arası (Çoklu)
+    </div>
   </div>
 
   <div class="empty-toast" id="empty-toast">Seçilen kriterlere uygun öğrenme noktası bulunamadı.</div>
@@ -674,7 +723,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // Harici JSON dosyaları yüklenemezse devreye girecek yerleşik veri havuzu
     const FALLBACK_LOCATIONS = [
       {
         "id": "asyaport",
@@ -732,6 +780,28 @@
         "description": "Trakya bölgesinin antik dönem buluntuları, sikkeleri ve geleneksel el sanatları üzerinden kültürel miras ve tarih bilinci kazandırılır."
       },
       {
+        "id": "ibrahim-balaban-muzesi",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "İbrahim Balaban Müzesi",
+        "latitude": 40.9779,
+        "longitude": 27.5145,
+        "grade": 6,
+        "lesson": "Görsel Sanatlar / Türkçe",
+        "description": "Toplumsal gerçekçi resim sanatının öncülerinden İbrahim Balaban'ın eserleri, Anadolu insanı teması ve edebiyat dünyasıyla kurduğu yaratıcı bağ incelenir."
+      },
+      {
+        "id": "yahya-kemal-kultur-merkezi",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Yahya Kemal Beyatlı Kültür Merkezi",
+        "latitude": 40.9632,
+        "longitude": 27.4938,
+        "grade": 7,
+        "lesson": "Türkçe / Sosyal Bilgiler",
+        "description": "Çocukluk yıllarını Tekirdağ'da geçiren usta şair Yahya Kemal Beyatlı'nın eserleri üzerinden şehir kültürü, tarih bilinci ve Türk şiiri incelenir."
+      },
+      {
         "id": "corlu-kalesi",
         "city": "Tekirdağ",
         "district": "Çorlu",
@@ -774,6 +844,127 @@
         "grade": 5,
         "lesson": "Sosyal Bilgiler / Fen Bilimleri",
         "description": "Mikroklima iklim özelliklerinin tarımsal üretime etkisi ve kıyı ekosistemindeki bitki örtüsü çeşitliliği gözlemlenir."
+      },
+      {
+        "id": "hora-feneri",
+        "city": "Tekirdağ",
+        "district": "Şarköy",
+        "name": "Hora Feneri (Hoşköy)",
+        "latitude": 40.7186,
+        "longitude": 27.3228,
+        "grade": 7,
+        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
+        "description": "1861 yılında inşa edilen tarihi deniz fenerinde ışığın kırılması, özel mercek sistemleri (optik) ve Marmara deniz ulaşım tarihi incelenir."
+      },
+      {
+        "id": "perinthos-antik-kenti",
+        "city": "Tekirdağ",
+        "district": "Marmaraereğlisi",
+        "name": "Perinthos Antik Kenti",
+        "latitude": 40.9712,
+        "longitude": 27.9554,
+        "grade": 5,
+        "lesson": "Sosyal Bilgiler / Görsel Sanatlar",
+        "description": "Trakya'nın antik liman başkentlerinden biri olan yerleşimde arkeolojik kazı bilimi, antik tiyatro mimarisi, mozaik sanatı ve deniz ticareti incelenir."
+      },
+      {
+        "id": "gungormez-magaralari",
+        "city": "Tekirdağ",
+        "district": "Saray",
+        "name": "Güngörmez Mağaraları",
+        "latitude": 41.4882,
+        "longitude": 27.9715,
+        "grade": 6,
+        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
+        "description": "Istranca (Yıldız) Dağları eteklerindeki doğal mağara sisteminde karstik yer şekilleri, yer altı sularının aşındırma etkisi ve mağara ekosistemi gözlemlenir."
+      },
+      {
+        "id": "ayas-pasa-camii-saray",
+        "city": "Tekirdağ",
+        "district": "Saray",
+        "name": "Ayaspaşa Camii",
+        "latitude": 41.4418,
+        "longitude": 27.9219,
+        "grade": 6,
+        "lesson": "Din Kültürü ve Ahlak Bilgisi / Matematik",
+        "description": "16. yüzyıl Osmanlı mimarisini yansıtan tarihi yapıda taş ve ahşap işçiliği, geometrik simetri ve vakıf kültürü incelenir."
+      },
+      {
+        "id": "gazi-suleyman-pasa-camii",
+        "city": "Tekirdağ",
+        "district": "Malkara",
+        "name": "Gazi Süleyman Paşa Camii",
+        "latitude": 40.8901,
+        "longitude": 26.9015,
+        "grade": 7,
+        "lesson": "Sosyal Bilgiler / Din Kültürü ve Ahlak Bilgisi",
+        "description": "Rumeli'nin fethi sürecinde inşa edilen erken dönem Osmanlı eserinde bölgenin Türkleşme tarihi, şehirleşme dokusu ve vakıf geleneği incelenir."
+      },
+      {
+        "id": "guzelce-hasan-bey-camii",
+        "city": "Tekirdağ",
+        "district": "Hayrabolu",
+        "name": "Güzelce Hasan Bey Camii",
+        "latitude": 41.2134,
+        "longitude": 27.1068,
+        "grade": 7,
+        "lesson": "Din Kültürü ve Ahlak Bilgisi / Matematik",
+        "description": "15. yüzyıldan günümüze ulaşan tarihi külliye yapısında erken Osmanlı mimari estetiği, kemer geometrisi ve toplumsal dayanışma kültürü incelenir."
+      },
+      {
+        "id": "hayrabolu-aycicegi-havzasi",
+        "city": "Tekirdağ",
+        "district": "Hayrabolu",
+        "name": "Hayrabolu Ayçiçeği Tarım Havzası",
+        "latitude": 41.2245,
+        "longitude": 27.1180,
+        "grade": 5,
+        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
+        "description": "Trakya tarımının simgesi olan ayçiçeği üretim alanlarında bitkilerin büyüme koşulları, iklim-tarım ilişkisi ve bölgesel tarım ekonomisi incelenir."
+      },
+      {
+        "id": "cerkezkoy-osb",
+        "city": "Tekirdağ",
+        "district": "Çerkezköy",
+        "name": "Çerkezköy Organize Sanayi Bölgesi (ÇOSB)",
+        "latitude": 41.3045,
+        "longitude": 27.9732,
+        "grade": 8,
+        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
+        "description": "Türkiye'nin önde gelen sanayi üretim merkezlerinden birinde geri dönüşüm sistemleri, enerji verimliliği ve sürdürülebilir kalkınma süreçleri incelenir."
+      },
+      {
+        "id": "kazak-golu",
+        "city": "Tekirdağ",
+        "district": "Kapaklı",
+        "name": "Kazak Gölü Mesire Alanı",
+        "latitude": 41.3364,
+        "longitude": 27.9895,
+        "grade": 5,
+        "lesson": "Fen Bilimleri",
+        "description": "Doğal göl ve orman dokusunun birleştiği sulak alan ekosisteminde biyoçeşitlilik, besin zinciri ve canlıların doğal yaşam alanları gözlemlenir."
+      },
+      {
+        "id": "muratli-ataturk-evi",
+        "city": "Tekirdağ",
+        "district": "Muratlı",
+        "name": "Muratlı Atatürk Evi (Göçmen Evi)",
+        "latitude": 41.1738,
+        "longitude": 27.4962,
+        "grade": 8,
+        "lesson": "T.C. İnkılap Tarihi ve Atatürkçülük",
+        "description": "Cumhuriyet'in ilk yıllarındaki iskân politikaları, mübadele süreci ve Gazi Mustafa Kemal Atatürk'ün 1936 Trakya gezisi yerinde incelenir."
+      },
+      {
+        "id": "ergene-havzasi",
+        "city": "Tekirdağ",
+        "district": "Ergene",
+        "name": "Ergene Havzası ve Akarsu Coğrafyası",
+        "latitude": 41.2115,
+        "longitude": 27.7684,
+        "grade": 6,
+        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
+        "description": "Trakya'nın en büyük su toplama havzasında su döngüsü, akarsu coğrafyası, tarımsal sulama ve su kaynaklarının korunması bilinci incelenir."
       },
       {
         "id": "birinci-tbmm",
@@ -888,6 +1079,24 @@
         "correctIndex": 0
       },
       {
+        "locationId": "ibrahim-balaban-muzesi",
+        "badgeName": "Sanat ve Estetik Gözlemcisi",
+        "question": "Ressam İbrahim Balaban'ın tablolarında en sık işlediği temel tema nedir?",
+        "options": [
+          "Anadolu insanının emeği, köy yaşamı ve doğayla uyumu",
+          "Uzay istasyonları ve bilim kurgu sahneleri",
+          "Soyut geometrik bilgisayar grafikleri"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "yahya-kemal-kultur-merkezi",
+        "badgeName": "Şehir ve Şiir Yolcusu",
+        "question": "Çocukluğu Tekirdağ'da geçen ve eserlerinde Türk tarihi ile İstanbul sevgisini işleyen şairimiz kimdir?",
+        "options": ["Yahya Kemal Beyatlı", "Orhan Veli Kanık", "Cahit Sıtkı Tarancı"],
+        "correctIndex": 0
+      },
+      {
         "locationId": "corlu-kalesi",
         "badgeName": "Tarihi Coğrafya Araştırmacısı",
         "question": "Çorlu'nun tarih boyunca önemli bir yerleşim ve savunma merkezi olmasının temel coğrafi nedeni nedir?",
@@ -925,6 +1134,123 @@
         "badgeName": "İklim ve Tarım Bilimcisi",
         "question": "Şarköy ve Mürefte kıyılarında Akdeniz iklimine özgü ürünlerin yetişebilmesi hangi kavramla açıklanır?",
         "options": ["Mikroklima (yerel iklim özelliği)", "Kutup iklimi etkisi", "Çölleşme süreci"],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "hora-feneri",
+        "badgeName": "Optik ve Denizcilik Kaşifi",
+        "question": "Hora Feneri gibi deniz fenerlerinde ışık kaynağının kilometrelerce uzaktan görülebilmesini sağlayan temel fizik ilkesi nedir?",
+        "options": [
+          "Özel merceklerle ışığın kırılarak tek yönde odaklanması",
+          "Ses dalgalarının su altında yankılanması",
+          "Mıknatısların kuzey-güney yönünü göstermesi"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "perinthos-antik-kenti",
+        "badgeName": "Antik Liman Arkeoloğu",
+        "question": "Marmaraereğlisi'ndeki Perinthos Antik Kenti'nin ilk çağlarda önemli bir ticaret merkezi olmasını sağlayan coğrafi özelliği nedir?",
+        "options": [
+          "Doğal korunaklı bir limana sahip olması",
+          "Denizden tamamen uzak bir çöl ortasında bulunması",
+          "Sürekli buzullarla kaplı olması"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "gungormez-magaralari",
+        "badgeName": "Yer Şekilleri Gözlemcisi",
+        "question": "Saray ilçesindeki doğal mağaraların ve yer altı boşluklarının oluşumunda hangi doğa olayı etkilidir?",
+        "options": [
+          "Yer altı sularının kayaçları zamanla çözüp aşındırması",
+          "Rüzgârın deniz dalgalarını dondurması",
+          "Orman ağaçlarının kökleriyle kayaları eritmesi"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "ayas-pasa-camii-saray",
+        "badgeName": "Vakıf Kültürü ve Simetri Kaşifi",
+        "question": "Osmanlı döneminde camilerin etrafında medrese, çeşme ve aşevi gibi yapılarla birlikte oluşturulan yapı topluluğuna ne ad verilir?",
+        "options": ["Külliye", "Kervansaray", "Bedesten"],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "gazi-suleyman-pasa-camii",
+        "badgeName": "Rumeli Tarihi Araştırmacısı",
+        "question": "Malkara'daki Gazi Süleyman Paşa Camii hangi tarihi süreçte inşa edilmiştir?",
+        "options": [
+          "Osmanlı Devleti'nin Rumeli'ye geçişi ve Trakya'nın fethi döneminde",
+          "Cumhuriyet'in ilanından hemen sonra",
+          "İlk Çağ'da Lidyalılar döneminde"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "guzelce-hasan-bey-camii",
+        "badgeName": "Mimari Miras Gözlemcisi",
+        "question": "Tarihi camilerin giriş kapılarında ve pencere kemerlerinde kullanılan geometrik desenlerin temel amacı nedir?",
+        "options": [
+          "Estetik uyum, oran-orantı ve düzen duygusu oluşturmak",
+          "Binanın ağırlığını iki katına çıkarmak",
+          "Güneş ışığının içeri girmesini tamamen engellemek"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "hayrabolu-aycicegi-havzasi",
+        "badgeName": "Tarım ve Ekosistem Bilimcisi",
+        "question": "Hayrabolu ovasında yaygın olarak yetiştirilen ayçiçeği bitkisinin gelişimi için en temel ihtiyaçlarından biri nedir?",
+        "options": [
+          "Bol güneş ışığı ve uygun toprak nemi",
+          "Karanlık ve sürekli donmuş toprak",
+          "Tuzlu deniz suyu ile sulama"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "cerkezkoy-osb",
+        "badgeName": "Sürdürülebilir Üretim Elçisi",
+        "question": "Organize sanayi bölgelerinde atık suların arıtılması ve ambalajların geri dönüştürülmesi hangi kavrama katkı sağlar?",
+        "options": [
+          "Sürdürülebilir kalkınma ve kaynak tasarrufu",
+          "Doğal kaynakların hızla tükenmesi",
+          "Enerji tüketiminin gereksiz artması"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "kazak-golu",
+        "badgeName": "Sulak Alan Doğa Koruyucusu",
+        "question": "Kapaklı'daki Kazak Gölü gibi sulak alanların korunması neden önemlidir?",
+        "options": [
+          "Su kuşları, balıklar ve bitkiler için biyoçeşitliliği barındırdığı için",
+          "Yalnızca kış sporları yapıldığı için",
+          "Hiçbir canlı türüne ev sahipliği yapmadığı için"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "muratli-ataturk-evi",
+        "badgeName": "Cumhuriyet ve Göç Tarihçisi",
+        "question": "Muratlı'daki Atatürk Evi'nin müze olarak korunmasının temel amacı nedir?",
+        "options": [
+          "Cumhuriyet'in ilk yıllarındaki iskân politikalarını ve Atatürk'ün Trakya ziyaretini gelecek nesillere aktarmak",
+          "Modern demiryolu lokomotiflerini tamir etmek",
+          "Bölgedeki hava sıcaklığını ölçmek"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "ergene-havzasi",
+        "badgeName": "Su Kaynakları Koruyucusu",
+        "question": "Ergene Havzası gibi akarsu havzalarında su kirliliğini önlemek için alınması gereken en temel önlem nedir?",
+        "options": [
+          "Evsel ve endüstriyel atıkların arıtılarak doğaya verilmesi",
+          "Atıkların doğrudan akarsu yataklarına bırakılması",
+          "Tarımda aşırı kimyasal gübre kullanılması"
+        ],
         "correctIndex": 0
       },
       {
@@ -975,7 +1301,52 @@
       }
     ];
 
-    const map = L.map('map', { zoomControl: false }).setView([39.9, 32.8], 6);
+    // Derslere özel vektörel ikonlar (SVG)
+    const SUBJECT_SVGS = {
+      multi: `<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
+      fen: `<svg viewBox="0 0 24 24"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>`,
+      sosyal: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+      matematik: `<svg viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>`,
+      turkce: `<svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+      sanat: `<svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
+      din: `<svg viewBox="0 0 24 24"><path d="M12 3c-4.5 3-7 6-7 10v8h14v-8c0-4-2.5-7-7-10Z"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/><path d="M12 1v2"/></svg>`,
+      default: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg>`
+    };
+
+    // Lokasyonun ders ve sınıf listesini dizi olarak ayrıştırır
+    function getParsedLessons(loc) {
+      if (!loc.lesson) return [];
+      return loc.lesson.split('/').map(s => s.trim()).filter(Boolean);
+    }
+
+    function getParsedGrades(loc) {
+      if (Array.isArray(loc.grade)) return loc.grade.map(String);
+      return String(loc.grade).split(/[,/]/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function isMultiDomain(loc) {
+      const lessons = getParsedLessons(loc);
+      const grades = getParsedGrades(loc);
+      return lessons.length >= 2 || grades.length >= 2;
+    }
+
+    function getIconSvgForLocation(loc) {
+      if (isMultiDomain(loc)) {
+        return SUBJECT_SVGS.multi;
+      }
+
+      const singleLesson = (getParsedLessons(loc)[0] || '').toLocaleLowerCase('tr');
+      if (singleLesson.includes('fen')) return SUBJECT_SVGS.fen;
+      if (singleLesson.includes('sosyal') || singleLesson.includes('inkılap') || singleLesson.includes('tarih')) return SUBJECT_SVGS.sosyal;
+      if (singleLesson.includes('matematik')) return SUBJECT_SVGS.matematik;
+      if (singleLesson.includes('türkçe')) return SUBJECT_SVGS.turkce;
+      if (singleLesson.includes('görsel') || singleLesson.includes('sanat')) return SUBJECT_SVGS.sanat;
+      if (singleLesson.includes('din')) return SUBJECT_SVGS.din;
+
+      return SUBJECT_SVGS.default;
+    }
+
+    const map = L.map('map', { zoomControl: false }).setView([41.0, 27.5], 9);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     const baseTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
@@ -1004,36 +1375,45 @@
     let quizMap = {};
     let markersLayer = L.layerGroup().addTo(map);
     let markerInstances = {};
+    let locationById = {};
 
     function isMobileView() {
       return window.innerWidth <= 640;
     }
 
-    function createCustomIcon(isEarned) {
+    function createCustomIcon(loc, isEarned) {
+      const multiClass = isMultiDomain(loc) ? 'multi-subject' : '';
+      const svgHtml = getIconSvgForLocation(loc);
+
       return L.divIcon({
         className: 'custom-pin-wrapper',
-        html: `<div class="custom-pin ${isEarned ? 'earned' : ''}"></div>`,
-        iconSize: [40, 40],
-        iconAnchor: [20, 40],
-        popupAnchor: [0, -40]
+        html: `
+          <div class="custom-pin ${isEarned ? 'earned' : ''} ${multiClass}">
+            <div class="pin-icon-inner">${svgHtml}</div>
+          </div>
+        `,
+        iconSize: [42, 42],
+        iconAnchor: [21, 42],
+        popupAnchor: [0, -42]
       });
     }
 
     function initializeData(locations, quizzes) {
       allLocations = locations;
+      locationById = {};
+      locations.forEach(loc => { locationById[loc.id] = loc; });
       quizzes.forEach(q => { quizMap[q.locationId] = q; });
 
       populateDistrictSelects(locations);
       syncDependentFilters('initial');
     }
 
-    // Önce harici JSON dosyalarını dener, hata olursa yerleşik veriyi kullanır
     Promise.all([
-      fetch('./locations.json?v=4').then(r => {
+      fetch('./locations.json?v=6').then(r => {
         if (!r.ok) throw new Error('locations.json yüklenemedi');
         return r.json();
       }),
-      fetch('./quizzes.json?v=4').then(r => {
+      fetch('./quizzes.json?v=6').then(r => {
         if (!r.ok) throw new Error('quizzes.json yüklenemedi');
         return r.json();
       })
@@ -1086,7 +1466,11 @@
         : allLocations.filter(loc => (loc.district || 'Merkez') === selectedDistrict);
 
       if (changedField === 'district') {
-        const gradeSet = new Set(byDistrict.map(loc => String(loc.grade)));
+        const gradeSet = new Set();
+        byDistrict.forEach(loc => {
+          getParsedGrades(loc).forEach(g => gradeSet.add(g));
+        });
+
         gradeEl.innerHTML = '';
         gradeEl.add(new Option('Tüm Sınıflar', 'ALL'));
 
@@ -1100,16 +1484,11 @@
       const currentGrade = gradeEl.value;
       const byDistrictAndGrade = currentGrade === 'ALL'
         ? byDistrict
-        : byDistrict.filter(loc => String(loc.grade) === currentGrade);
+        : byDistrict.filter(loc => getParsedGrades(loc).includes(currentGrade));
 
       const lessonSet = new Set();
       byDistrictAndGrade.forEach(loc => {
-        if (loc.lesson) {
-          loc.lesson.split('/').forEach(part => {
-            const trimmed = part.trim();
-            if (trimmed) lessonSet.add(trimmed);
-          });
-        }
+        getParsedLessons(loc).forEach(l => lessonSet.add(l));
       });
 
       lessonEl.innerHTML = '';
@@ -1161,12 +1540,17 @@
 
     function buildPopupContent(loc, autoOpenQuiz = false) {
       const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${loc.latitude},${loc.longitude}`;
+      const gradesLabel = getParsedGrades(loc).map(g => `${g}. Sınıf`).join(', ');
+      const multiTag = isMultiDomain(loc)
+        ? `<span class="tag tag-multi">★ Çoklu Alan</span>`
+        : '';
 
       return `
         <div class="popup-card">
           <div class="popup-meta">
             <span class="tag tag-lesson">${loc.lesson}</span>
-            <span class="tag tag-grade">${loc.grade}. Sınıf</span>
+            <span class="tag tag-grade">${gradesLabel}</span>
+            ${multiTag}
           </div>
           <h3 class="popup-title">${loc.name}</h3>
           <p class="popup-location">📍 ${loc.district || 'Merkez'} / ${loc.city}</p>
@@ -1204,9 +1588,8 @@
 
       const filtered = allLocations.filter(loc => {
         const districtMatch = selectedDistrict === 'ALL' || (loc.district || 'Merkez') === selectedDistrict;
-        const gradeMatch = selectedGrade === 'ALL' || String(loc.grade) === selectedGrade;
-        const lessonMatch = selectedLesson === 'ALL' ||
-          (loc.lesson && loc.lesson.split('/').map(s => s.trim()).includes(selectedLesson));
+        const gradeMatch = selectedGrade === 'ALL' || getParsedGrades(loc).includes(selectedGrade);
+        const lessonMatch = selectedLesson === 'ALL' || getParsedLessons(loc).includes(selectedLesson);
         return districtMatch && gradeMatch && lessonMatch;
       });
 
@@ -1224,7 +1607,7 @@
         const isEarned = localStorage.getItem('badge_' + loc.id) === 'earned';
 
         const marker = L.marker([loc.latitude, loc.longitude], {
-          icon: createCustomIcon(isEarned)
+          icon: createCustomIcon(loc, isEarned)
         });
 
         marker.on('click', (e) => {
@@ -1312,8 +1695,8 @@
         localStorage.setItem('badge_' + id, 'earned');
         document.getElementById('quiz-container-' + id).innerHTML = buildQuizHtml(id, false);
 
-        if (markerInstances[id]) {
-          markerInstances[id].setIcon(createCustomIcon(true));
+        if (markerInstances[id] && locationById[id]) {
+          markerInstances[id].setIcon(createCustomIcon(locationById[id], true));
         }
       } else {
         btnElement.classList.add('wrong');
@@ -1326,8 +1709,8 @@
       localStorage.removeItem('badge_' + id);
       document.getElementById('quiz-container-' + id).innerHTML = buildQuizHtml(id, true);
 
-      if (markerInstances[id]) {
-        markerInstances[id].setIcon(createCustomIcon(false));
+      if (markerInstances[id] && locationById[id]) {
+        markerInstances[id].setIcon(createCustomIcon(locationById[id], false));
       }
     }
   </script>
