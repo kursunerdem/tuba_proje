@@ -46,14 +46,14 @@
       z-index: 1;
     }
 
-    /* Karşılama ve Filtre Seçim Ekranı (QR Açılış Modalı) */
+    /* Karşılama ve Filtre Seçim Ekranı */
     #welcome-overlay {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      z-index: 1000;
+      z-index: 2000;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -129,7 +129,6 @@
       color: var(--text-main);
     }
 
-    /* iOS otomatik zoom engellemesi için 16px font-size */
     .custom-select {
       width: 100%;
       padding: 12px;
@@ -141,7 +140,6 @@
       border-radius: 12px;
       outline: none;
       cursor: pointer;
-      transition: border-color 0.2s;
     }
 
     .custom-select:focus {
@@ -161,11 +159,6 @@
       border-radius: 12px;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .start-btn:active {
-      transform: scale(0.98);
     }
 
     /* Harita İçi Yüzen Filtre Barı */
@@ -174,44 +167,47 @@
       top: calc(12px + env(safe-area-inset-top));
       right: 12px;
       left: 12px;
-      z-index: 500;
+      z-index: 800;
       display: flex;
       justify-content: flex-end;
+      flex-wrap: wrap;
       gap: 8px;
-      pointer-events: none;
     }
 
     .filter-pill {
-      pointer-events: auto;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      padding: 8px 11px;
+      padding: 8px 12px;
       border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
       border: 1px solid var(--border-color);
       display: flex;
       align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
+      gap: 6px;
+      min-height: 40px;
     }
 
     .filter-pill span {
       font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .filter-pill select {
       border: none;
       background: transparent;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--primary-dark);
       outline: none;
       cursor: pointer;
-      max-width: 150px;
+      width: 100%;
+      min-width: 90px;
+      padding: 2px 4px;
+      touch-action: manipulation;
     }
 
     /* Renk Açıklaması (Lejant) */
@@ -253,20 +249,25 @@
     .legend-dot.blue { background: var(--primary); }
     .legend-dot.green { background: var(--success); }
 
-    /* Özel Marker (Pin) Tasarımı: Dokunma dostu 38px boyut */
+    /* Özel Marker (Pin) Tasarımı */
+    .custom-pin-wrapper {
+      background: transparent;
+      border: none;
+    }
+
     .custom-pin {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50% 50% 50% 0;
       background: var(--primary);
       position: relative;
       transform: rotate(-45deg);
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.45);
       border: 2.5px solid #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.3s ease, box-shadow 0.3s ease;
+      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
     }
 
     .custom-pin.earned {
@@ -276,8 +277,8 @@
 
     .custom-pin::after {
       content: '';
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
       background: #ffffff;
       border-radius: 50%;
     }
@@ -285,10 +286,10 @@
     /* Boş Sonuç Uyarısı */
     .empty-toast {
       position: fixed;
-      top: 68px;
+      top: 112px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 600;
+      z-index: 850;
       background: #1e293b;
       color: #fff;
       padding: 10px 16px;
@@ -326,8 +327,85 @@
       height: 28px !important;
     }
 
+    /* MOBİL ÖZEL BOTTOM SHEET (ALT ÇEKMECE) */
+    #mobile-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 1400;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #mobile-sheet-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #mobile-bottom-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1500;
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -12px 35px rgba(15, 23, 42, 0.25);
+      max-height: 82dvh;
+      overflow-y: auto;
+      transform: translateY(105%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    #mobile-bottom-sheet.active {
+      transform: translateY(0);
+    }
+
+    .sheet-header {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      padding: 10px 16px 4px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .sheet-drag-bar {
+      width: 40px;
+      height: 4px;
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    .sheet-close-btn {
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Ortak Kart İçeriği Stilleri */
     .popup-card {
       padding: 18px;
+    }
+
+    #mobile-bottom-sheet .popup-card {
+      padding: 8px 18px 14px 18px;
     }
 
     .popup-meta {
@@ -335,7 +413,7 @@
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 10px;
-      padding-right: 24px;
+      padding-right: 32px;
     }
 
     .tag {
@@ -388,14 +466,9 @@
       border: none;
       border-radius: 11px;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .quiz-btn:hover {
-      background: var(--primary-dark);
     }
 
     .directions-btn {
@@ -410,17 +483,11 @@
       border: 1px solid #cbd5e1;
       border-radius: 11px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.2s;
       margin-top: 8px;
-    }
-
-    .directions-btn:hover {
-      background: #f1f5f9;
-      border-color: #94a3b8;
     }
 
     .quiz-box {
@@ -453,12 +520,6 @@
       cursor: pointer;
       text-align: left;
       line-height: 1.35;
-      transition: all 0.15s ease;
-    }
-
-    .opt-btn:hover {
-      border-color: var(--primary);
-      background: #eff6ff;
     }
 
     .opt-btn.wrong {
@@ -497,11 +558,6 @@
       border: 1px solid #6ee7b7;
       border-radius: 8px;
       cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .retry-btn:hover {
-      background: #d1fae5;
     }
 
     .feedback-msg {
@@ -512,79 +568,36 @@
       display: none;
     }
 
-    /* MOBİL EKRANLAR İÇİN ÖZEL DÜZENLEMELER (<= 640px) */
+    /* MOBİL EKRANLAR İÇİN ÜST BAR VE KONTROL DÜZENİ (<= 640px) */
     @media (max-width: 640px) {
       .select-row {
         grid-template-columns: 1fr;
         gap: 12px;
       }
 
-      /* Üst filtreleri tek satırda yatay kaydırılabilir yap */
       .floating-control {
-        justify-content: flex-start;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 4px;
+        display: grid !important;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 8px;
+        left: 10px;
+        right: 10px;
+        top: calc(10px + env(safe-area-inset-top));
       }
 
-      .floating-control::-webkit-scrollbar {
-        display: none;
+      .filter-pill.district-pill {
+        grid-column: 1 / -1;
+      }
+
+      .filter-pill {
+        width: 100%;
+        padding: 8px 10px;
       }
 
       .filter-pill select {
-        max-width: 135px;
-        font-size: 13px;
+        font-size: 15px;
+        max-width: none;
       }
 
-      /* Leaflet Popup'ı ekranın altından açılan Bottom Sheet'e dönüştür */
-      .leaflet-popup {
-        position: fixed !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        top: auto !important;
-        transform: none !important;
-        margin: 0 !important;
-        width: 100% !important;
-        z-index: 900 !important;
-      }
-
-      .leaflet-popup-tip-container {
-        display: none !important;
-      }
-
-      .leaflet-popup-content-wrapper {
-        border-radius: 22px 22px 0 0 !important;
-        width: 100% !important;
-        max-height: 75dvh;
-        overflow-y: auto;
-        box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.22) !important;
-      }
-
-      .leaflet-popup-content {
-        width: 100% !important;
-      }
-
-      .popup-card {
-        padding: 20px 18px calc(20px + env(safe-area-inset-bottom)) 18px;
-      }
-
-      .leaflet-popup-close-button {
-        top: 14px !important;
-        right: 14px !important;
-        width: 32px !important;
-        height: 32px !important;
-        font-size: 24px !important;
-        background: #f1f5f9 !important;
-        border-radius: 50%;
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-      }
-
-      /* Sağ alttaki zoom butonlarını lejant hizasına al */
       .leaflet-bottom.leaflet-right {
         bottom: calc(14px + env(safe-area-inset-bottom)) !important;
         right: 8px !important;
@@ -625,7 +638,7 @@
 
   <!-- Harita Üzeri Hızlı Filtreler -->
   <div class="floating-control" id="top-control" style="display: none;">
-    <div class="filter-pill">
+    <div class="filter-pill district-pill">
       <span>İlçe:</span>
       <select id="floating-district-select"></select>
     </div>
@@ -647,330 +660,21 @@
 
   <div class="empty-toast" id="empty-toast">Seçilen kriterlere uygun öğrenme noktası bulunamadı.</div>
 
+  <!-- Mobil Alt Çekmece (Bottom Sheet) -->
+  <div id="mobile-sheet-backdrop" onclick="closeMobileSheet()"></div>
+  <div id="mobile-bottom-sheet">
+    <div class="sheet-header">
+      <div class="sheet-drag-bar"></div>
+      <button class="sheet-close-btn" onclick="closeMobileSheet()" aria-label="Kapat">&times;</button>
+    </div>
+    <div id="mobile-sheet-body"></div>
+  </div>
+
   <div id="map"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const map = L.map('map', { zoomControl: false }).setView([39.9, 32.8], 6);
+    const map = L.map('map', { zoomControl: false, tap: false }).setView([39.9, 32.8], 6);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-    // Sade Esri World Gray Canvas altlık haritası + Etiket katmanı
-    const baseTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
-      maxZoom: 16
-    }).addTo(map);
-
-    const referenceTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 16
-    }).addTo(map);
-
-    // Ağ kesintisinde OpenStreetMap'e otomatik geçiş
-    let fallbackActivated = false;
-    baseTiles.on('tileerror', () => {
-      if (!fallbackActivated) {
-        fallbackActivated = true;
-        map.removeLayer(baseTiles);
-        map.removeLayer(referenceTiles);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19,
-          attribution: '&copy; OpenStreetMap'
-        }).addTo(map);
-      }
-    });
-
-    let allLocations = [];
-    let quizMap = {};
-    let markersLayer = L.layerGroup().addTo(map);
-    let markerInstances = {};
-
-    function createCustomIcon(isEarned) {
-      return L.divIcon({
-        className: '',
-        html: `<div class="custom-pin ${isEarned ? 'earned' : ''}"></div>`,
-        iconSize: [38, 38],
-        iconAnchor: [19, 38],
-        popupAnchor: [0, -38]
-      });
-    }
-
-    Promise.all([
-      fetch('locations.json').then(r => r.json()),
-      fetch('quizzes.json').then(r => r.json())
-    ]).then(([locations, quizzes]) => {
-      allLocations = locations;
-      quizzes.forEach(q => { quizMap[q.locationId] = q; });
-
-      populateDistrictSelects(locations);
-      syncDependentFilters('initial');
-    }).catch(err => {
-      console.error('Veri yükleme hatası:', err);
-    });
-
-    function populateDistrictSelects(locations) {
-      const districtMap = new Map();
-      locations.forEach(loc => {
-        if (!districtMap.has(loc.district)) {
-          districtMap.set(loc.district, loc.city);
-        }
-      });
-
-      const initialSelect = document.getElementById('initial-district-select');
-      const floatingSelect = document.getElementById('floating-district-select');
-
-      initialSelect.innerHTML = '';
-      floatingSelect.innerHTML = '';
-
-      districtMap.forEach((city, district) => {
-        const optionText = `${district} (${city})`;
-        initialSelect.add(new Option(optionText, district));
-        floatingSelect.add(new Option(optionText, district));
-      });
-
-      initialSelect.add(new Option('Tüm İlçeler', 'ALL'));
-      floatingSelect.add(new Option('Tüm İlçeler', 'ALL'));
-    }
-
-    function syncDependentFilters(prefix, changedField = 'district') {
-      const districtEl = document.getElementById(`${prefix}-district-select`);
-      const gradeEl = document.getElementById(`${prefix}-grade-select`);
-      const lessonEl = document.getElementById(`${prefix}-lesson-select`);
-
-      const selectedDistrict = districtEl.value;
-      const prevGrade = gradeEl.value || 'ALL';
-      const prevLesson = lessonEl.value || 'ALL';
-
-      const byDistrict = selectedDistrict === 'ALL'
-        ? allLocations
-        : allLocations.filter(loc => loc.district === selectedDistrict);
-
-      if (changedField === 'district') {
-        const gradeSet = new Set(byDistrict.map(loc => String(loc.grade)));
-        gradeEl.innerHTML = '';
-        gradeEl.add(new Option('Tüm Sınıflar', 'ALL'));
-
-        Array.from(gradeSet).sort((a, b) => Number(a) - Number(b)).forEach(g => {
-          gradeEl.add(new Option(`${g}. Sınıf`, g));
-        });
-
-        gradeEl.value = gradeSet.has(prevGrade) ? prevGrade : 'ALL';
-      }
-
-      const currentGrade = gradeEl.value;
-      const byDistrictAndGrade = currentGrade === 'ALL'
-        ? byDistrict
-        : byDistrict.filter(loc => String(loc.grade) === currentGrade);
-
-      const lessonSet = new Set();
-      byDistrictAndGrade.forEach(loc => {
-        loc.lesson.split('/').forEach(part => {
-          const trimmed = part.trim();
-          if (trimmed) lessonSet.add(trimmed);
-        });
-      });
-
-      lessonEl.innerHTML = '';
-      lessonEl.add(new Option('Tüm Dersler', 'ALL'));
-
-      Array.from(lessonSet).sort((a, b) => a.localeCompare(b, 'tr')).forEach(lesson => {
-        lessonEl.add(new Option(lesson, lesson));
-      });
-
-      lessonEl.value = lessonSet.has(prevLesson) ? prevLesson : 'ALL';
-    }
-
-    document.getElementById('initial-district-select').addEventListener('change', () => {
-      syncDependentFilters('initial', 'district');
-    });
-    document.getElementById('initial-grade-select').addEventListener('change', () => {
-      syncDependentFilters('initial', 'grade');
-    });
-
-    function buildQuizHtml(locId, autoOpen = false) {
-      const quiz = quizMap[locId];
-      if (!quiz) return '';
-
-      const isEarned = localStorage.getItem('badge_' + locId) === 'earned';
-
-      if (isEarned) {
-        return `
-          <div class="badge-earned-box">
-            <div class="badge-earned-title"><span>🏆</span> Rozet Kazanıldı: ${quiz.badgeName}</div>
-            <button class="retry-btn" onclick="resetQuiz(event, '${locId}')">↻ Değerlendirmeyi Tekrar Çöz</button>
-          </div>
-        `;
-      }
-
-      const safeBadgeName = quiz.badgeName.replace(/'/g, "\\'");
-      const optionsHtml = quiz.options.map((opt, idx) =>
-        `<button class="opt-btn" onclick="checkAnswer(event, this, '${locId}', ${idx}, ${quiz.correctIndex}, '${safeBadgeName}')">${opt}</button>`
-      ).join('');
-
-      return `
-        <button class="quiz-btn" id="btn-${locId}" style="display:${autoOpen ? 'none' : 'flex'};" onclick="startQuiz(event, '${locId}')">Değerlendirmeyi Başlat</button>
-        <div class="quiz-box" id="quiz-${locId}" style="display:${autoOpen ? 'block' : 'none'};">
-          <p class="quiz-question">${quiz.question}</p>
-          ${optionsHtml}
-          <div class="feedback-msg" id="feedback-${locId}">Yanlış cevap, tekrar deneyiniz.</div>
-        </div>
-      `;
-    }
-
-    function buildPopupContent(loc, autoOpenQuiz = false) {
-      const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${loc.latitude},${loc.longitude}`;
-
-      return `
-        <div class="popup-card">
-          <div class="popup-meta">
-            <span class="tag tag-lesson">${loc.lesson}</span>
-            <span class="tag tag-grade">${loc.grade}. Sınıf</span>
-          </div>
-          <h3 class="popup-title">${loc.name}</h3>
-          <p class="popup-location">📍 ${loc.district} / ${loc.city}</p>
-          <p class="popup-desc">${loc.description}</p>
-          <div id="quiz-container-${loc.id}">
-            ${buildQuizHtml(loc.id, autoOpenQuiz)}
-          </div>
-          <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="directions-btn">
-            🧭 Yol Tarifi Al (Google Haritalar)
-          </a>
-        </div>
-      `;
-    }
-
-    function renderMap(selectedDistrict, selectedGrade, selectedLesson) {
-      markersLayer.clearLayers();
-      markerInstances = {};
-
-      const filtered = allLocations.filter(loc => {
-        const districtMatch = selectedDistrict === 'ALL' || loc.district === selectedDistrict;
-        const gradeMatch = selectedGrade === 'ALL' || String(loc.grade) === selectedGrade;
-        const lessonMatch = selectedLesson === 'ALL' ||
-          loc.lesson.split('/').map(s => s.trim()).includes(selectedLesson);
-        return districtMatch && gradeMatch && lessonMatch;
-      });
-
-      const emptyToast = document.getElementById('empty-toast');
-      if (filtered.length === 0) {
-        emptyToast.style.display = 'block';
-        return;
-      } else {
-        emptyToast.style.display = 'none';
-      }
-
-      const bounds = [];
-
-      filtered.forEach(loc => {
-        const isEarned = localStorage.getItem('badge_' + loc.id) === 'earned';
-
-        const marker = L.marker([loc.latitude, loc.longitude], {
-          icon: createCustomIcon(isEarned)
-        }).bindPopup(() => buildPopupContent(loc, false), {
-          maxWidth: 340,
-          autoPan: window.innerWidth > 640
-        });
-
-        // Mobilde pin'e tıklandığında haritayı hafif yukarı kaydır ki pin alttaki kartın altında kalmasın
-        marker.on('click', () => {
-          if (window.innerWidth <= 640) {
-            const targetPoint = map.project([loc.latitude, loc.longitude], map.getZoom());
-            targetPoint.y += window.innerHeight * 0.22;
-            map.panTo(map.unproject(targetPoint, map.getZoom()), { animate: true });
-          }
-        });
-
-        marker.addTo(markersLayer);
-        markerInstances[loc.id] = marker;
-        bounds.push([loc.latitude, loc.longitude]);
-      });
-
-      if (bounds.length > 0) {
-        map.fitBounds(bounds, {
-          padding: [65, 65],
-          maxZoom: 14,
-          animate: true,
-          duration: 1.0
-        });
-      }
-    }
-
-    document.getElementById('explore-btn').addEventListener('click', () => {
-      const district = document.getElementById('initial-district-select').value;
-      const grade = document.getElementById('initial-grade-select').value;
-      const lesson = document.getElementById('initial-lesson-select').value;
-
-      if (!district) return;
-
-      document.getElementById('floating-district-select').value = district;
-      syncDependentFilters('floating', 'district');
-      document.getElementById('floating-grade-select').value = grade;
-      syncDependentFilters('floating', 'grade');
-      document.getElementById('floating-lesson-select').value = lesson;
-
-      document.getElementById('welcome-overlay').classList.add('hidden');
-      document.getElementById('top-control').style.display = 'flex';
-      document.getElementById('map-legend').style.display = 'flex';
-
-      renderMap(district, grade, lesson);
-    });
-
-    document.getElementById('floating-district-select').addEventListener('change', () => {
-      syncDependentFilters('floating', 'district');
-      renderMap(
-        document.getElementById('floating-district-select').value,
-        document.getElementById('floating-grade-select').value,
-        document.getElementById('floating-lesson-select').value
-      );
-    });
-
-    document.getElementById('floating-grade-select').addEventListener('change', () => {
-      syncDependentFilters('floating', 'grade');
-      renderMap(
-        document.getElementById('floating-district-select').value,
-        document.getElementById('floating-grade-select').value,
-        document.getElementById('floating-lesson-select').value
-      );
-    });
-
-    document.getElementById('floating-lesson-select').addEventListener('change', () => {
-      renderMap(
-        document.getElementById('floating-district-select').value,
-        document.getElementById('floating-grade-select').value,
-        document.getElementById('floating-lesson-select').value
-      );
-    });
-
-    function startQuiz(e, id) {
-      e.stopPropagation();
-      document.getElementById('btn-' + id).style.display = 'none';
-      document.getElementById('quiz-' + id).style.display = 'block';
-    }
-
-    function checkAnswer(e, btnElement, id, selectedIdx, correctIdx, badgeName) {
-      e.stopPropagation();
-      const feedbackEl = document.getElementById('feedback-' + id);
-
-      if (selectedIdx === correctIdx) {
-        localStorage.setItem('badge_' + id, 'earned');
-        document.getElementById('quiz-container-' + id).innerHTML = buildQuizHtml(id, false);
-
-        if (markerInstances[id]) {
-          markerInstances[id].setIcon(createCustomIcon(true));
-        }
-      } else {
-        btnElement.classList.add('wrong');
-        feedbackEl.style.display = 'block';
-      }
-    }
-
-    function resetQuiz(e, id) {
-      e.stopPropagation();
-      localStorage.removeItem('badge_' + id);
-      document.getElementById('quiz-container-' + id).innerHTML = buildQuizHtml(id, true);
-
-      if (markerInstances[id]) {
-        markerInstances[id].setIcon(createCustomIcon(false));
-      }
-    }
-  </script>
-</body>
-</html>
+    const baseTiles = L.tileLayer('
