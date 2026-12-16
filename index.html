@@ -674,7 +674,308 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const map = L.map('map', { zoomControl: false, tap: false }).setView([39.9, 32.8], 6);
+    // Harici JSON dosyaları yüklenemezse devreye girecek yerleşik veri havuzu
+    const FALLBACK_LOCATIONS = [
+      {
+        "id": "asyaport",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Asyaport Limanı",
+        "latitude": 40.9036,
+        "longitude": 27.4564,
+        "grade": 6,
+        "lesson": "Sosyal Bilgiler / Fen Bilimleri",
+        "description": "Türkiye'nin en büyük transit konteyner limanlarından biridir. Küresel ticaret ağları, ulaşım ve lojistik süreçleri ile enerji verimliliği yerinde incelenir."
+      },
+      {
+        "id": "namik-kemal-evi",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Namık Kemal Evi",
+        "latitude": 40.9781,
+        "longitude": 27.5153,
+        "grade": 6,
+        "lesson": "Türkçe / Sosyal Bilgiler",
+        "description": "Vatan şairi Namık Kemal'in doğduğu evin anısına inşa edilen müzede millî kültür, edebiyat tarihi ve dönemin yaşam biçimi gözlemlenir."
+      },
+      {
+        "id": "rustem-pasa-camii",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Rüstem Paşa Camii",
+        "latitude": 40.9772,
+        "longitude": 27.5117,
+        "grade": 6,
+        "lesson": "Matematik / Din Kültürü ve Ahlak Bilgisi",
+        "description": "Mimar Sinan eseri olan yapıda kubbe geometrisi, simetri, oran-orantı ve Osmanlı vakıf kültürü incelenir."
+      },
+      {
+        "id": "rakoczi-muzesi",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Rakoczi Müzesi",
+        "latitude": 40.9756,
+        "longitude": 27.5174,
+        "grade": 7,
+        "lesson": "Sosyal Bilgiler",
+        "description": "Macar bağımsızlık kahramanı II. Ferenc Rakoczi'nin sürgün yıllarını geçirdiği konakta Osmanlı-Macar diplomatik ilişkileri ve kültürel etkileşim incelenir."
+      },
+      {
+        "id": "tekirdag-arkeoloji-muzesi",
+        "city": "Tekirdağ",
+        "district": "Süleymanpaşa",
+        "name": "Tekirdağ Arkeoloji ve Etnografya Müzesi",
+        "latitude": 40.9765,
+        "longitude": 27.5138,
+        "grade": 5,
+        "lesson": "Sosyal Bilgiler",
+        "description": "Trakya bölgesinin antik dönem buluntuları, sikkeleri ve geleneksel el sanatları üzerinden kültürel miras ve tarih bilinci kazandırılır."
+      },
+      {
+        "id": "corlu-kalesi",
+        "city": "Tekirdağ",
+        "district": "Çorlu",
+        "name": "Çorlu Kalesi Kalıntıları",
+        "latitude": 41.1631,
+        "longitude": 27.7989,
+        "grade": 5,
+        "lesson": "Sosyal Bilgiler",
+        "description": "Trakya'nın tarihi geçiş güzergâhında yer alan savunma yapısında şehirleşme tarihi ve coğrafi konumun stratejik önemi değerlendirilir."
+      },
+      {
+        "id": "suleymaniye-camii-corlu",
+        "city": "Tekirdağ",
+        "district": "Çorlu",
+        "name": "Çorlu Süleymaniye Camii",
+        "latitude": 41.1584,
+        "longitude": 27.8012,
+        "grade": 7,
+        "lesson": "Din Kültürü ve Ahlak Bilgisi / Matematik",
+        "description": "Kanuni Sultan Süleyman döneminde yaptırılan camide klasik dönem taş işçiliği, çokgen yapılar ve ibadethane mimarisi gözlemlenir."
+      },
+      {
+        "id": "erikli-sahili-falezler",
+        "city": "Tekirdağ",
+        "district": "Şarköy",
+        "name": "Uçmakdere ve Yamaç Paraşütü Alanı",
+        "latitude": 40.7885,
+        "longitude": 27.3621,
+        "grade": 8,
+        "lesson": "Fen Bilimleri / Sosyal Bilgiler",
+        "description": "Ganos Dağları'nın Marmara Denizi ile buluştuğu bölgede hava akımları, basınç farkları, rüzgâr oluşumu ve yeryüzü şekilleri incelenir."
+      },
+      {
+        "id": "murefte-bagcilik",
+        "city": "Tekirdağ",
+        "district": "Şarköy",
+        "name": "Mürefte Kıyı Şeridi ve Tarım Alanları",
+        "latitude": 40.6682,
+        "longitude": 27.2465,
+        "grade": 5,
+        "lesson": "Sosyal Bilgiler / Fen Bilimleri",
+        "description": "Mikroklima iklim özelliklerinin tarımsal üretime etkisi ve kıyı ekosistemindeki bitki örtüsü çeşitliliği gözlemlenir."
+      },
+      {
+        "id": "birinci-tbmm",
+        "city": "Ankara",
+        "district": "Altındağ",
+        "name": "I. TBMM Binası (Kurtuluş Savaşı Müzesi)",
+        "latitude": 39.9421,
+        "longitude": 32.8543,
+        "grade": 8,
+        "lesson": "T.C. İnkılap Tarihi ve Atatürkçülük",
+        "description": "23 Nisan 1920'de açılan ve Millî Mücadele kararlarının alındığı tarihi meclis binasında millî egemenlik ve bağımsızlık süreci incelenir."
+      },
+      {
+        "id": "anadolu-medeniyetleri-muzesi",
+        "city": "Ankara",
+        "district": "Altındağ",
+        "name": "Anadolu Medeniyetleri Müzesi",
+        "latitude": 39.9384,
+        "longitude": 32.8619,
+        "grade": 5,
+        "lesson": "Sosyal Bilgiler",
+        "description": "Paleolitik Çağ'dan Hitit, Frig ve Urartu uygarlıklarına uzanan eşsiz eserlerle Anadolu'nun kadim medeniyet tarihi keşfedilir."
+      },
+      {
+        "id": "mta-muzesi",
+        "city": "Ankara",
+        "district": "Çankaya",
+        "name": "MTA Şehit Cuma Dağ Tabiat Tarihi Müzesi",
+        "latitude": 39.9086,
+        "longitude": 32.8069,
+        "grade": 6,
+        "lesson": "Fen Bilimleri",
+        "description": "Fosil örnekleri, mineraller, kayaçlar ve yer kabuğunun geçirdiği değişimlerin gözlemlendiği bilim müzesidir."
+      },
+      {
+        "id": "anitkabir",
+        "city": "Ankara",
+        "district": "Çankaya",
+        "name": "Anıtkabir",
+        "latitude": 39.9251,
+        "longitude": 32.8369,
+        "grade": 8,
+        "lesson": "T.C. İnkılap Tarihi ve Atatürkçülük / Matematik",
+        "description": "Gazi Mustafa Kemal Atatürk'ün ebedi istirahatgâhında Cumhuriyet tarihi, millî değerler ve anıtsal mimaride altın oran ilkeleri incelenir."
+      },
+      {
+        "id": "ayasofya-camii",
+        "city": "İstanbul",
+        "district": "Fatih",
+        "name": "Ayasofya-i Kebir Cami-i Şerifi",
+        "latitude": 41.0086,
+        "longitude": 28.9802,
+        "grade": 7,
+        "lesson": "Sosyal Bilgiler / Matematik",
+        "description": "Devasa merkezi kubbe mühendisliği, pandantif geçiş sistemleri ve İstanbul'un fethiyle birlikte gelişen hoşgörü kültürü incelenir."
+      },
+      {
+        "id": "efes-antik-kenti",
+        "city": "İzmir",
+        "district": "Selçuk",
+        "name": "Efes Antik Kenti",
+        "latitude": 37.9390,
+        "longitude": 27.3417,
+        "grade": 5,
+        "lesson": "Sosyal Bilgiler / Türkçe",
+        "description": "Celsus Kütüphanesi ve Antik Tiyatro üzerinden ilk çağlarda bilim, sanat, akustiğin mimari kullanımı ve yazılı kültürün gelişimi incelenir."
+      }
+    ];
+
+    const FALLBACK_QUIZZES = [
+      {
+        "locationId": "asyaport",
+        "badgeName": "Lojistik ve Ticaret Kaşifi",
+        "question": "Asyaport Limanı'nın temel işlevi ve ülke ekonomisine katkısı nedir?",
+        "options": [
+          "Konteyner taşımacılığı ile uluslararası deniz ticaretini sağlamak",
+          "Sadece yolcu feribotlarına hizmet vermek",
+          "Tarım ürünlerini depolamak için tahıl silosu olarak çalışmak"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "namik-kemal-evi",
+        "badgeName": "Kültür ve Edebiyat Elçisi",
+        "question": "Tekirdağ'da adına müze ev bulunan ve 'Vatan Şairi' olarak bilinen edebiyatçımız kimdir?",
+        "options": ["Mehmet Akif Ersoy", "Namık Kemal", "Yahya Kemal Beyatlı"],
+        "correctIndex": 1
+      },
+      {
+        "locationId": "rustem-pasa-camii",
+        "badgeName": "Geometri ve Mimari Gözlemcisi",
+        "question": "Tekirdağ Rüstem Paşa Camii'nin mimari tasarımı hangi ünlü başmimara aittir?",
+        "options": ["Mimar Hayrettin", "Sedefkâr Mehmed Ağa", "Mimar Sinan"],
+        "correctIndex": 2
+      },
+      {
+        "locationId": "rakoczi-muzesi",
+        "badgeName": "Kültürlerarası Diplomasi Elçisi",
+        "question": "Rakoczi Müzesi hangi iki ülke arasındaki tarihi dostluk ve kültürel bağların simgesidir?",
+        "options": ["Türkiye - Macaristan", "Türkiye - Japonya", "Türkiye - İspanya"],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "tekirdag-arkeoloji-muzesi",
+        "badgeName": "Kültürel Miras Koruyucusu",
+        "question": "Arkeoloji müzelerinde sergilenen antik sikkeler ve günlük eşyalar bize en çok hangi konuda bilgi verir?",
+        "options": [
+          "Geçmiş uygarlıkların ekonomik ve sosyal yaşam biçimleri",
+          "Gelecekteki uzay yolculuklarının rotaları",
+          "Modern bilgisayar yazılımlarının çalışma prensipleri"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "corlu-kalesi",
+        "badgeName": "Tarihi Coğrafya Araştırmacısı",
+        "question": "Çorlu'nun tarih boyunca önemli bir yerleşim ve savunma merkezi olmasının temel coğrafi nedeni nedir?",
+        "options": [
+          "İstanbul'u Avrupa'ya bağlayan ana ulaşım yolları üzerinde bulunması",
+          "Yüksek dağ zirvelerinin arasında tamamen izole kalması",
+          "Büyük bir okyanus kıyısında yer alması"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "suleymaniye-camii-corlu",
+        "badgeName": "Klasik Mimari Kaşifi",
+        "question": "Osmanlı dönemi cami mimarisinde merkezî kubbenin ağırlığını yan duvarlara dengeli aktarmak için hangi geometrik ilkeden yararlanılır?",
+        "options": [
+          "Simetri ve ağırlık merkezinin dengeli dağılımı",
+          "Rastgele seçilmiş asimetrik açılar",
+          "Yalnızca ahşap asma köprü tekniği"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "erikli-sahili-falezler",
+        "badgeName": "Atmosfer ve Rüzgâr Gözlemcisi",
+        "question": "Uçmakdere'de yamaç paraşütüne olanak sağlayan rüzgârların temel oluşum sebebi nedir?",
+        "options": [
+          "Kara ve deniz arasındaki sıcaklık ve basınç farkları",
+          "Deniz suyunun tuzluluk oranının sabit kalması",
+          "Bölgedeki bitki örtüsünün tek tip olması"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "murefte-bagcilik",
+        "badgeName": "İklim ve Tarım Bilimcisi",
+        "question": "Şarköy ve Mürefte kıyılarında Akdeniz iklimine özgü ürünlerin yetişebilmesi hangi kavramla açıklanır?",
+        "options": ["Mikroklima (yerel iklim özelliği)", "Kutup iklimi etkisi", "Çölleşme süreci"],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "birinci-tbmm",
+        "badgeName": "Millî İrade Tarihçisi",
+        "question": "I. Türkiye Büyük Millet Meclisi hangi tarihte açılmıştır?",
+        "options": ["23 Nisan 1920", "29 Ekim 1923", "19 Mayıs 1919"],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "anadolu-medeniyetleri-muzesi",
+        "badgeName": "Anadolu Uygarlıkları Uzmanı",
+        "question": "Anadolu'da tarihte bilinen ilk yazılı antlaşma olan Kadeş Antlaşması'nı imzalayan uygarlık hangisidir?",
+        "options": ["Frigler", "Hititler", "Lidyalılar"],
+        "correctIndex": 1
+      },
+      {
+        "locationId": "mta-muzesi",
+        "badgeName": "Yer Bilimleri Araştırmacısı",
+        "question": "MTA Tabiat Tarihi Müzesi'nde incelenen fosiller bize hangi konuda bilgi verir?",
+        "options": [
+          "Geçmiş jeolojik devirlerde yaşamış canlılar ve yer kabuğu tarihi",
+          "Yalnızca günümüzdeki hava durumu tahminleri",
+          "Yapay uyduların yörünge hareketleri"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "anitkabir",
+        "badgeName": "Cumhuriyet Değerleri Elçisi",
+        "question": "Anıtkabir'in mimari tasarımında temel alınan ve doğada da sıkça rastlanan estetik oran hangisidir?",
+        "options": ["Altın Oran", "Pi Sayısı Sabiti", "Richter Ölçeği"],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "ayasofya-camii",
+        "badgeName": "Kubbe Mühendisliği Kaşifi",
+        "question": "Ayasofya'da kare planlı bir yapı üzerine dairesel dev kubbenin oturtulmasını sağlayan geçiş elemanına ne ad verilir?",
+        "options": ["Pandantif", "Minare", "Şadırvan"],
+        "correctIndex": 0
+      },
+      {
+        "locationId": "efes-antik-kenti",
+        "badgeName": "Antik Çağ Bilim ve Sanat Yolcusu",
+        "question": "Efes Antik Tiyatrosu'nun en üst basamağından bile sahnedeki sesin net duyulabilmesi hangi bilim dalının mimariye uygulanmasıyla ilgilidir?",
+        "options": ["Akustik (Ses Bilimi)", "Optik (Işık Bilimi)", "Botanik (Bitki Bilimi)"],
+        "correctIndex": 0
+      }
+    ];
+
+    const map = L.map('map', { zoomControl: false }).setView([39.9, 32.8], 6);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     const baseTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
@@ -718,24 +1019,40 @@
       });
     }
 
-    Promise.all([
-      fetch('locations.json').then(r => r.json()),
-      fetch('quizzes.json').then(r => r.json())
-    ]).then(([locations, quizzes]) => {
+    function initializeData(locations, quizzes) {
       allLocations = locations;
       quizzes.forEach(q => { quizMap[q.locationId] = q; });
 
       populateDistrictSelects(locations);
       syncDependentFilters('initial');
-    }).catch(err => {
-      console.error('Veri yükleme hatası:', err);
+    }
+
+    // Önce harici JSON dosyalarını dener, hata olursa yerleşik veriyi kullanır
+    Promise.all([
+      fetch('./locations.json?v=4').then(r => {
+        if (!r.ok) throw new Error('locations.json yüklenemedi');
+        return r.json();
+      }),
+      fetch('./quizzes.json?v=4').then(r => {
+        if (!r.ok) throw new Error('quizzes.json yüklenemedi');
+        return r.json();
+      })
+    ])
+    .then(([locations, quizzes]) => {
+      initializeData(locations, quizzes);
+    })
+    .catch(err => {
+      console.warn('Harici JSON yerine yerleşik veri seti kullanılıyor:', err.message);
+      initializeData(FALLBACK_LOCATIONS, FALLBACK_QUIZZES);
     });
 
     function populateDistrictSelects(locations) {
       const districtMap = new Map();
       locations.forEach(loc => {
-        if (!districtMap.has(loc.district)) {
-          districtMap.set(loc.district, loc.city);
+        const district = loc.district || 'Merkez';
+        const city = loc.city || '';
+        if (!districtMap.has(district)) {
+          districtMap.set(district, city);
         }
       });
 
@@ -746,7 +1063,7 @@
       floatingSelect.innerHTML = '';
 
       districtMap.forEach((city, district) => {
-        const optionText = `${district} (${city})`;
+        const optionText = city ? `${district} (${city})` : district;
         initialSelect.add(new Option(optionText, district));
         floatingSelect.add(new Option(optionText, district));
       });
@@ -766,7 +1083,7 @@
 
       const byDistrict = selectedDistrict === 'ALL'
         ? allLocations
-        : allLocations.filter(loc => loc.district === selectedDistrict);
+        : allLocations.filter(loc => (loc.district || 'Merkez') === selectedDistrict);
 
       if (changedField === 'district') {
         const gradeSet = new Set(byDistrict.map(loc => String(loc.grade)));
@@ -787,10 +1104,12 @@
 
       const lessonSet = new Set();
       byDistrictAndGrade.forEach(loc => {
-        loc.lesson.split('/').forEach(part => {
-          const trimmed = part.trim();
-          if (trimmed) lessonSet.add(trimmed);
-        });
+        if (loc.lesson) {
+          loc.lesson.split('/').forEach(part => {
+            const trimmed = part.trim();
+            if (trimmed) lessonSet.add(trimmed);
+          });
+        }
       });
 
       lessonEl.innerHTML = '';
@@ -850,7 +1169,7 @@
             <span class="tag tag-grade">${loc.grade}. Sınıf</span>
           </div>
           <h3 class="popup-title">${loc.name}</h3>
-          <p class="popup-location">📍 ${loc.district} / ${loc.city}</p>
+          <p class="popup-location">📍 ${loc.district || 'Merkez'} / ${loc.city}</p>
           <p class="popup-desc">${loc.description}</p>
           <div id="quiz-container-${loc.id}">
             ${buildQuizHtml(loc.id, autoOpenQuiz)}
@@ -868,7 +1187,6 @@
       document.getElementById('mobile-sheet-backdrop').classList.add('active');
       document.getElementById('mobile-bottom-sheet').classList.add('active');
 
-      // Pin'i ekranın üst kısmında görünür tutmak için haritayı hafif kaydır
       const targetPoint = map.project([loc.latitude, loc.longitude], map.getZoom());
       targetPoint.y += window.innerHeight * 0.22;
       map.panTo(map.unproject(targetPoint, map.getZoom()), { animate: true });
@@ -885,10 +1203,10 @@
       markerInstances = {};
 
       const filtered = allLocations.filter(loc => {
-        const districtMatch = selectedDistrict === 'ALL' || loc.district === selectedDistrict;
+        const districtMatch = selectedDistrict === 'ALL' || (loc.district || 'Merkez') === selectedDistrict;
         const gradeMatch = selectedGrade === 'ALL' || String(loc.grade) === selectedGrade;
         const lessonMatch = selectedLesson === 'ALL' ||
-          loc.lesson.split('/').map(s => s.trim()).includes(selectedLesson);
+          (loc.lesson && loc.lesson.split('/').map(s => s.trim()).includes(selectedLesson));
         return districtMatch && gradeMatch && lessonMatch;
       });
 
